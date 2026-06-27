@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9B6UPYDR8Z.com.fez.financetracker2"],
+        "components": [
+          {
+            "/": "/plaid/*",
+            "comment": "Plaid OAuth redirect for Finance Tracker 2"
+          }
+        ]
+      }
+    ]
+  }
+}
