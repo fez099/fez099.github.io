@@ -3,9 +3,9 @@
 // Photos, fonts and the map open from the saved copy and refresh in the background.
 const CACHE = 'quebec-trip';
 const FILES = [
-  './', 'icon.svg', 'photos/old-quebec-map.svg',
+  './', 'icon.svg', 'photos/old-quebec-map.svg', 'photos/old-quebec-map-dark.svg',
   'fonts/alegreya-sans-400.woff2', 'fonts/alegreya-sans-500.woff2', 'fonts/alegreya-sans-700.woff2', 'fonts/alegreya-sans-800.woff2',
-  'photos/cable-car.webp', 'photos/champlain-night.webp', 'photos/chateau.webp', 'photos/ciel-night.webp', 'photos/concorde.webp', 'photos/couche-tard.webp', 'photos/cover-tall.webp', 'photos/falls.webp', 'photos/ferry.webp', 'photos/funicular.webp', 'photos/ice-cone.webp', 'photos/ice-door.webp', 'photos/ice-hall.webp', 'photos/ice-suite.webp', 'photos/lobby.webp', 'photos/magog-lake.webp', 'photos/magog-road.webp', 'photos/manoir.webp', 'photos/mural.webp', 'photos/parliament.webp', 'photos/petit-champlain.webp', 'photos/place-royale.webp', 'photos/saint-louis.webp', 'photos/taffy.webp', 'photos/terrace.webp', 'photos/tourny.webp',
+  'photos/cable-car.webp', 'photos/champlain-night.webp', 'photos/chateau.webp', 'photos/chateau-night.webp', 'photos/ciel-night.webp', 'photos/concorde.webp', 'photos/couche-tard.webp', 'photos/cover-tall.webp', 'photos/cover-night-tall.webp', 'photos/falls.webp', 'photos/ferry.webp', 'photos/funicular.webp', 'photos/ice-cone.webp', 'photos/ice-door.webp', 'photos/ice-hall.webp', 'photos/ice-suite.webp', 'photos/lobby.webp', 'photos/magog-lake.webp', 'photos/magog-road.webp', 'photos/manoir.webp', 'photos/mural.webp', 'photos/new-year.webp', 'photos/parliament.webp', 'photos/petit-champlain.webp', 'photos/place-royale.webp', 'photos/saint-louis.webp', 'photos/taffy.webp', 'photos/terrace.webp', 'photos/tourny.webp',
 ];
 
 self.addEventListener('install', (e) => {

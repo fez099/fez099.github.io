@@ -14,6 +14,11 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/alegreya-sans-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Light or dark, settled before anything draws: the moon and sun button wins, otherwise the phone decides
+{ let pick; try { pick = localStorage.getItem('quebec-theme'); } catch {}
+  document.documentElement.dataset.theme = pick || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); }
+</script>
 <style>
 @font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-400.woff2) format("woff2")}
 @font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(fonts/alegreya-sans-500.woff2) format("woff2")}
@@ -40,7 +45,18 @@
   --cold:#8abdeb; --warm:#f4b84a; --ask:#43341a; --ask-fg:#ffe7b8; --ok:#1d4a48; --ok-fg:#d3f1e8;
 }
 .day,.gold,.night{color:var(--fg)}
-:root{--snow:#f6f9fc;--night:#0e1b33;--lamp:#f4b84a;--nav:66px;--gut:20px;color-scheme:light}
+:root{
+  --lamp:#f4b84a; --nav:66px; --gut:20px; color-scheme:light;
+  /* Surfaces */
+  --snow:#f6f9fc; --dawn:#dfebf5; --haze:#f1f6fa; --ledger:#e6eef6; --sheet:#fff; --box:#fff; --mark:#17645a; --must:#2f6fa8; --fun:#c4700f; --track:#10233d14;
+  /* Afternoon, sunset, night */
+  --sun-1:#fdeecd; --sun-2:#f8d398; --sun-3:#f3a672; --sun-4:#cf7480; --sun-5:#935e8c; --orb:#fff0c9; --glint:#ffd9a0; --shore:#74507f;
+  --sea-1:#6b5488; --sea-2:#34406f; --deep:#0e1b33; --navy:#13254a;
+  /* Walking map */
+  --land:#eaf1f7; --river:#a9c9df; --park:#5f9c8d; --area:#3f566f; --case:#fff; --route:#17645a; --lift:#e08a12;
+}
+[hidden]{display:none!important}
+.dk{display:none}
 
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
@@ -99,6 +115,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .next .btns{margin-top:15px}
 .next .btn{border-color:#ffffff4d;color:#fff}.next .btn.main{background:var(--lamp);border-color:var(--lamp);color:#10233d}
 
+/* Thursday's two ways */
+.ways{padding-top:24px}.ways .presets{margin-top:0;max-width:560px}
+.nb{white-space:nowrap}
+
+/* Light or dark, in the corner of every header */
+.mode{position:absolute;z-index:2;top:14px;right:0;display:grid;place-items:center;width:46px;height:46px;padding:0;border:1.5px solid var(--rule);border-radius:50%;background:none;color:var(--fg)}
+.cover .mode{top:auto;bottom:-10px}.todohead .mode{top:-12px}
+@media(hover:hover){.mode:hover{border-color:currentColor}}
+
 /* ---------- Four posters ---------- */
 .block{padding-block:52px}
 .block>h2,.head2{font-size:clamp(38px,9.6vw,54px)}
@@ -112,6 +137,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(hover:hover){.poster img{transition:scale .5s cubic-bezier(.2,.7,.2,1)}.poster:hover img{scale:1.045}}
 
 /* ---------- Day header ---------- */
+#thu{--sky:linear-gradient(#0f2145,#1a4386)}#fri{--sky:#d6eafe}#sat{--sky:#c4d2e1}#sun{--sky:#c1d2da}
 .dayhead{position:relative;background:var(--sky)}
 .dayhead .wrap{position:relative;z-index:1;padding-top:26px}
 .date{font-size:21px;font-weight:500;line-height:1.1}
@@ -145,10 +171,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- Stops ---------- */
 .part{position:relative}
-.part.day{background:linear-gradient(#dfebf5,#f1f6fa 340px,#f6f9fc)}
-.part.day.after{background:#f6f9fc}
-.part.gold{background:linear-gradient(#f6f9fc,#fdeecd 150px,#f8d398)}
-.part.night{background:linear-gradient(#0e1b33,#13254a 60%,#0e1b33)}
+.part.day{background:linear-gradient(var(--dawn),var(--haze) 340px,var(--snow))}
+.part.day.after{background:var(--snow)}
+.part.gold{background:linear-gradient(var(--snow),var(--sun-1) 150px,var(--sun-2))}
+.part.night{background:linear-gradient(var(--deep),var(--navy) 60%,var(--deep))}
 .stop{position:relative;display:grid;grid-template-columns:minmax(0,1fr);padding-block:38px}
 .stop:not(:has(>.pix)){padding-block:28px}
 .hd{order:1}.pix{order:2;margin:20px calc(-1*var(--gut)) 0}.bd{order:3;margin-top:18px}
@@ -206,15 +232,16 @@ figure .shot{position:relative;display:block}
 .walk h3{font-size:clamp(35px,9.4vw,46px)}
 .map{position:relative;margin:18px calc(-1*var(--gut)) 0}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
-.map text{font:700 17px "Alegreya Sans",sans-serif;fill:#10233d;paint-order:stroke;stroke:#eaf1f7;stroke-width:5px;stroke-linejoin:round}
+.map text{font:700 17px "Alegreya Sans",sans-serif;fill:var(--fg);paint-order:stroke;stroke:var(--land);stroke-width:5px;stroke-linejoin:round}
 .map .pin text{font-size:20px;font-weight:800;fill:#fff;stroke:none;text-anchor:middle}
-.map .area{font-size:16px;font-weight:500;fill:#3f566f}
+.map .area{font-size:16px;font-weight:500;fill:var(--area)}
 .stopsat{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:14px}
 .stopsat a{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--fg);text-decoration:none;line-height:1.1}
-.stopsat a b{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:50%;background:#17645a;color:#fff;font-size:17px;font-weight:800;line-height:1}
+.stopsat a b{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:50%;background:var(--mark);color:#fff;font-size:17px;font-weight:800;line-height:1}
 
 /* ---------- Sunset ---------- */
-.sunset{position:relative;color:#fff;background:#0e1b33}
+.sunset{position:relative;color:#fff;background:var(--deep)}
+.dim{height:110px;background:linear-gradient(var(--snow),#fbe3b5 60%,var(--sun-2))}
 .sunset svg{display:block;width:100%;height:clamp(290px,60vw,440px)}
 .sunset .wrap{position:absolute;inset:auto 0 26px}
 .sunset p{font-size:clamp(30px,7.6vw,44px);font-weight:800;line-height:1;letter-spacing:-.015em}
@@ -228,14 +255,14 @@ figure .shot{position:relative;display:block}
 .alert{padding:15px 18px 17px;border-radius:7px;background:var(--ask);color:var(--ask-fg)}
 .alert h3{font-size:26px}.alert p{margin-top:6px}
 
-.money{background:#e6eef6}
+.money{background:var(--ledger)}
 .total{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:20px}
 .total b{font-size:clamp(68px,19vw,104px);font-weight:800;line-height:.98;letter-spacing:-.03em}
 .total span{font-size:21px;line-height:1.2}
-.bar{position:relative;height:24px;margin-top:62px;background:#10233d14;border-radius:0 4px 4px 0}
+.bar{position:relative;height:24px;margin-top:62px;background:var(--track);border-radius:0 4px 4px 0}
 .bar i{position:absolute;inset:0 auto 0 0;transition:width .35s cubic-bezier(.3,.7,.2,1),left .35s cubic-bezier(.3,.7,.2,1)}
-.bar .must{background:#2f6fa8}.bar .fun{background:#c4700f;border-radius:0 4px 4px 0;border-left:2px solid #e6eef6}
-.bar .goal{position:absolute;top:-10px;bottom:-10px;width:0;border-left:1.5px dashed #44586f}
+.bar .must{background:var(--must)}.bar .fun{background:var(--fun);border-radius:0 4px 4px 0;border-left:2px solid var(--ledger)}
+.bar .goal{position:absolute;top:-10px;bottom:-10px;width:0;border-left:1.5px dashed var(--soft)}
 .bar .goal span{position:absolute;bottom:100%;left:0;translate:-50% 0;padding-bottom:5px;color:var(--soft);font-size:18px;line-height:1;white-space:nowrap}
 .key{display:grid;gap:4px;margin-top:19px;line-height:1.3}
 .key li::before{content:"";display:inline-block;width:13px;height:13px;margin-right:9px;border-radius:3px;background:var(--k)}
@@ -243,7 +270,7 @@ figure .shot{position:relative;display:block}
 .presets legend{padding:0;margin-bottom:9px;font-size:22px;font-weight:800;line-height:1.1}
 .presets button{min-height:62px;padding:9px 13px 10px;border:1.5px solid var(--rule);border-radius:7px;background:none;text-align:left;font-weight:700;line-height:1.12}
 .presets button span{display:block;margin-top:3px;font-weight:400;color:var(--soft)}
-.presets button[aria-pressed=true]{background:#17645a;border-color:#17645a;color:#fff}.presets button[aria-pressed=true] span{color:#d5ebe3}
+.presets button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--go-fg)}.presets button[aria-pressed=true] span{color:inherit;opacity:.86}
 .costs{width:100%;margin-top:26px;border-collapse:collapse;line-height:1.25}
 .costs th{padding:0;text-align:left;font-weight:400}
 .costs td{padding:11px 0;text-align:right;vertical-align:top;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
@@ -252,13 +279,14 @@ figure .shot{position:relative;display:block}
 .costs small{display:block;color:var(--soft);font-size:17px}
 .costs label{cursor:pointer}
 .costs tr.off td{text-decoration:line-through;color:var(--soft)}
-input[type=checkbox]{appearance:none;flex:none;width:26px;height:26px;margin:-1px 0 0;border:2px solid var(--soft);border-radius:6px;background:#fff;cursor:pointer}
-input[type=checkbox]:checked{border-color:#17645a;background:#17645a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.6 4.6L19 7.4'/%3E%3C/svg%3E") center/20px no-repeat}
+input[type=checkbox]{appearance:none;flex:none;width:26px;height:26px;margin:-1px 0 0;border:2px solid var(--soft);border-radius:6px;background:var(--box);cursor:pointer}
+input[type=checkbox]:checked{border-color:var(--mark);background:var(--mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.6 4.6L19 7.4'/%3E%3C/svg%3E") center/20px no-repeat}
 .fine{margin-top:14px;color:var(--soft);font-size:17.5px;line-height:1.35}
 
 /* ---------- To do ---------- */
-.todohead{background:linear-gradient(#dfebf5,var(--snow));padding-block:26px 6px}
-.todohead h2{font-size:clamp(56px,15.8vw,96px);line-height:.86;letter-spacing:-.028em}
+.todohead{background:linear-gradient(var(--dawn),var(--snow));padding-block:26px 6px}
+.todohead .wrap{position:relative}
+.todohead h2{max-width:4.6em;font-size:clamp(56px,15.8vw,96px);line-height:.86;letter-spacing:-.028em}
 .todo>li{display:grid;grid-template-columns:auto 1fr;gap:0 15px;padding:19px 0;border-bottom:1px solid var(--rule)}
 .todo label{display:contents;cursor:pointer}
 .todo h4{font-size:25px;line-height:1.05}
@@ -271,7 +299,7 @@ input[type=checkbox]:checked{border-color:#17645a;background:#17645a url("data:i
 .facts2{display:grid;gap:30px;margin-top:22px}
 .facts2 h4{font-size:25px}.facts2 p,.facts2 ul{margin-top:6px}
 
-footer{padding-block:30px 44px;background:#0e1b33;font-size:17.5px}
+footer{padding-block:30px 44px;background:var(--deep);font-size:17.5px}
 footer p,footer li{color:var(--soft)}
 summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-weight:700;color:var(--fg);list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -282,7 +310,7 @@ summary::before{content:"+";width:22px;font-size:27px;line-height:1;font-weight:
 .credits li{padding:5px 0;line-height:1.35}
 
 /* ---------- Full-screen panels ---------- */
-dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#10233d;background:#fff}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--fg);background:var(--sheet)}
 dialog::backdrop{background:#0e1b33cc}
 .dtop{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:8px 10px 8px 20px}
 .dtop h2{font-size:24px;line-height:1}
@@ -294,9 +322,9 @@ dialog::backdrop{background:#0e1b33cc}
 #card .in{max-width:620px;margin-inline:auto;padding:6px 24px 40px}
 #card h3{font-size:clamp(34px,9vw,44px)}
 #card ul{margin-top:18px}
-#card li{padding:12px 0;border-top:1px solid #10233d2e;font-size:25px;line-height:1.22}
+#card li{padding:12px 0;border-top:1px solid var(--rule);font-size:25px;line-height:1.22}
 #card li b{font-weight:800}
-#card .en{margin-top:20px;padding-top:16px;border-top:4px solid #10233d;color:#44586f}
+#card .en{margin-top:20px;padding-top:16px;border-top:4px solid var(--fg);color:var(--soft)}
 #card .en li{padding:6px 0;border:0;font-size:19px}
 
 /* ---------- Wider screens ---------- */
@@ -317,6 +345,7 @@ dialog::backdrop{background:#0e1b33cc}
   .posters{grid-template-columns:repeat(4,1fr);gap:18px;padding-top:72px}
   .poster span{padding:20px 20px 0}.poster b{padding:7px 20px 0;font-size:34px}
   .dayhead .wrap{padding-top:52px}
+  .dayhead .mode{top:40px}.todohead .mode{top:0}.todohead h2{max-width:none}
   .dayhead .lede{max-width:44em}
   .dayhead img{height:min(50vw,620px);margin-top:-22px;object-position:50% 42%}
   .light{padding-block:40px 14px}
@@ -342,7 +371,44 @@ dialog::backdrop{background:#0e1b33cc}
 @media(prefers-reduced-motion:no-preference){
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 }
-@media print{.tabs,.btns,.lookin,.gv,dialog,.leg .btn{display:none!important}.view[hidden]{display:block!important}.stop,.leg{break-inside:avoid}.night,.sunset{color:#000;background:none!important}}
+
+/* ---------- Dark version ----------
+   The same days with the lights down: day turns slate, gold turns ember, night goes deeper, and the
+   covers switch to photos taken after dark. Printing always uses the light version. */
+@media screen{
+  [data-theme=dark],[data-theme=dark] .day{
+    --fg:#e8f0f8; --soft:#a7b9cc; --rule:#e8f0f82b; --fill:#20303f; --band:#ffffff0d;
+    --go:#7fd0be; --go-fg:#06241f; --link:#8cdcca;
+    --cold:#8abdeb; --warm:#f2ae52; --ask:#43341a; --ask-fg:#ffe7b8; --ok:#1d4a48; --ok-fg:#d3f1e8;
+  }
+  [data-theme=dark] .gold{
+    --fg:#fdf0de; --soft:#e6cdae; --rule:#fdf0de36; --fill:#2b1c11; --band:#0000002b;
+    --go:#ffc978; --go-fg:#2c1907; --link:#ffd08a;
+    --cold:#b3d3f2; --warm:#ffc163; --ask:#2b1b0a; --ask-fg:#ffe7b8; --ok:#1d4a48; --ok-fg:#d3f1e8;
+  }
+  [data-theme=dark]{
+    color-scheme:dark;
+    --snow:#141d27; --dawn:#1e2f41; --haze:#18242f; --ledger:#1a2733; --sheet:#141d27; --box:#0e161e; --mark:#1c7d6e; --must:#4f94d4; --fun:#d97f2a; --track:#ffffff17;
+    --sun-1:#33241a; --sun-2:#6b3e25; --sun-3:#a8552f; --sun-4:#9b4560; --sun-5:#5b3a70; --orb:#ffd08a; --glint:#e9a765; --shore:#3b2a4e;
+    --sea-1:#45345f; --sea-2:#212a4f; --deep:#0a1222; --navy:#0f1d3b;
+    --land:#1b2a39; --river:#0d2640; --park:#2f6b5f; --area:#a7b9cc; --case:#0d1722; --route:#74d3c0; --lift:#ffb02e;
+  }
+  [data-theme=dark] .lt{display:none}
+  [data-theme=dark] .dk{display:block}
+  [data-theme=dark] .tabs{background:#0b1423;box-shadow:0 0 0 1px #ffffff14}
+  [data-theme=dark] .cover{background:#0c1322}
+  [data-theme=dark] .cover img{margin-top:-40px;mix-blend-mode:normal;-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
+  [data-theme=dark] .next{background:#152847;box-shadow:0 0 0 1px #ffffff1f}
+  [data-theme=dark] #fri{--sky:linear-gradient(#14162c,#454873)}
+  [data-theme=dark] #sat{--sky:linear-gradient(#0f131b,#2b2824)}
+  [data-theme=dark] #sun{--sky:linear-gradient(#131b26,#5f6a72)}
+  [data-theme=dark] .p-fri{--sky:#34375c}[data-theme=dark] .p-sat{--sky:#1f1f20}[data-theme=dark] .p-sun{--sky:#38434d}
+  [data-theme=dark] :is(#sun .dayhead,.p-sun) img{filter:brightness(.62) saturate(1.2)}
+  [data-theme=dark] .pix img{filter:brightness(.88)}
+  [data-theme=dark] .lbar .sky{filter:brightness(.86)}
+  [data-theme=dark] .dim{background:linear-gradient(var(--snow),var(--sun-1) 60%,var(--sun-2))}
+}
+@media print{.tabs,.mode,.btns,.lookin,.gv,dialog,.leg .btn{display:none!important}.view[hidden]{display:block!important}.stop,.leg{break-inside:avoid}.night,.sunset{color:#000;background:none!important}}
 </style>
 </head>
 <body>
@@ -357,17 +423,19 @@ dialog::backdrop{background:#0e1b33cc}
   <symbol id="around" viewBox="0 0 24 24"><path d="M8.500 14.600C4.900 14 2.700 12.800 2.700 11.200c0-2.300 4.200-4.100 9.300-4.100s9.300 1.800 9.300 4.100c0 2.200-3.800 3.900-8.500 4.100M15.300 12.500l-2.700 2.800 2.700 2.900"/></symbol>
   <symbol id="talk" viewBox="0 0 24 24"><path d="M4 5h16v11.500h-8L7.500 20v-3.500H4zM8 9.200h8M8 12.500h5"/></symbol>
   <symbol id="x" viewBox="0 0 24 24"><path d="m5.500 5.500 13 13M18.500 5.500l-13 13"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M19.800 14.300A8.300 8.300 0 0 1 9.700 4.200a8.300 8.300 0 1 0 10.100 10.100z"/></symbol>
+  <symbol id="sun-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.800v2.200M12 19v2.200M2.800 12H5M19 12h2.200M5.500 5.500 7 7M17 17l1.500 1.500M18.500 5.500 17 7M7 17l-1.500 1.500"/></symbol>
   <symbol id="tree" viewBox="0 0 24 24"><path d="m12 2.500 4.600 6h-2.400l4 5h-2.700l4 5h-15l4-5H5.800l4-5H7.400zM12 18.500v3"/></symbol>
   <symbol id="list" viewBox="0 0 24 24"><path d="m3.500 6 1.600 1.600L8 4.500M3.500 13l1.600 1.600L8 11.500M3.500 20l1.600 1.600L8 18.500M11.500 6h9M11.500 13h9M11.500 20h9"/></symbol>
   <!-- The sunset scene, used once a day: sky, far shore, river -->
   <symbol id="dusk" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice">
-    <linearGradient id="dusk-sky" x2="0" y2="1"><stop stop-color="#f8d398"/><stop offset=".42" stop-color="#f3a672"/><stop offset=".78" stop-color="#cf7480"/><stop offset="1" stop-color="#935e8c"/></linearGradient>
-    <linearGradient id="dusk-water" x2="0" y2="1"><stop stop-color="#6b5488"/><stop offset=".34" stop-color="#34406f"/><stop offset="1" stop-color="#0e1b33"/></linearGradient>
+    <linearGradient id="dusk-sky" x2="0" y2="1"><stop style="stop-color:var(--sun-2)"/><stop offset=".42" style="stop-color:var(--sun-3)"/><stop offset=".78" style="stop-color:var(--sun-4)"/><stop offset="1" style="stop-color:var(--sun-5)"/></linearGradient>
+    <linearGradient id="dusk-water" x2="0" y2="1"><stop style="stop-color:var(--sea-1)"/><stop offset=".34" style="stop-color:var(--sea-2)"/><stop offset="1" style="stop-color:var(--deep)"/></linearGradient>
     <path fill="url(#dusk-sky)" d="M0 0h1200v240H0z"/>
-    <circle cx="600" cy="222" r="70" fill="#fff0c9"/>
-    <path fill="#74507f" d="M0 206l90-9 84 6 96-15 70 10 108-13 92 12 118 3 104-11 96 9 118-15 104 12 120-8v60H0z"/>
+    <circle cx="600" cy="222" r="70" style="fill:var(--orb)"/>
+    <path style="fill:var(--shore)" d="M0 206l90-9 84 6 96-15 70 10 108-13 92 12 118 3 104-11 96 9 118-15 104 12 120-8v60H0z"/>
     <path fill="url(#dusk-water)" d="M0 236h1200v184H0z"/>
-    <g fill="#ffd9a0"><path d="M536 244h128v4H536z"/><path opacity=".75" d="M556 255h96v4h-96z"/><path opacity=".55" d="M546 267h62v4h-62zM622 267h30v4h-30z"/><path opacity=".35" d="M572 281h64v4h-64z"/><path opacity=".2" d="M584 297h34v4h-34z"/></g>
+    <g style="fill:var(--glint)"><path d="M536 244h128v4H536z"/><path opacity=".75" d="M556 255h96v4h-96z"/><path opacity=".55" d="M546 267h62v4h-62zM622 267h30v4h-30z"/><path opacity=".35" d="M572 281h64v4h-64z"/><path opacity=".2" d="M584 297h34v4h-34z"/></g>
   </symbol>
 </svg>
 
@@ -383,24 +451,25 @@ dialog::backdrop{background:#0e1b33cc}
 <main>
 
 <!-- ============================ TRIP ============================ -->
-<section class="view day" id="trip" data-top="#e3eef7" aria-label="Trip">
+<section class="view day" id="trip" data-top="#e3eef7" data-top-dark="#0c1322" aria-label="Trip">
   <header class="cover">
     <div class="wrap"><h1>New Year’s in Québec</h1><p>December 31 to January 3</p></div>
-    <picture><source media="(min-width:600px)" srcset="photos/cover-wide.webp" width="1920" height="1169"><img src="photos/cover-tall.webp" width="900" height="1169" alt="A tall lit Christmas tree in front of old stone houses with red and blue roofs on snowy Place Royale" fetchpriority="high"></picture>
+    <picture class="lt"><source media="(min-width:600px)" srcset="photos/cover-wide.webp" width="1920" height="1169"><img src="photos/cover-tall.webp" width="900" height="1169" alt="A tall lit Christmas tree in front of old stone houses with red and blue roofs on snowy Place Royale" loading="lazy" fetchpriority="high"></picture>
+    <picture class="dk"><source media="(min-width:600px)" srcset="photos/cover-night-wide.webp" width="1920" height="1100"><img src="photos/cover-night-tall.webp" width="1080" height="1403" alt="Rue du Petit-Champlain at night, strung with white Christmas lights behind a glowing street lamp" loading="lazy" fetchpriority="high"></picture>
   </header>
 
   <div class="wrap">
     <!-- Filled in by the script: countdown before the trip, now and next during it -->
     <section class="next" id="next">
-      <h2>You leave Thursday at 6 pm</h2>
+      <h2>You leave Thursday at 4:15 pm</h2>
       <p>Make your calls first.</p>
       <p class="btns"><a class="btn main" href="#todo">See the calls</a></p>
     </section>
 
     <nav class="posters" aria-label="The four days">
       <a class="poster night p-thu" href="#thu"><span>Thursday 31</span><b>The night drive</b><img src="photos/magog-road.webp" width="1400" height="731" alt="" loading="lazy" style="object-position:22% 50%"></a>
-      <a class="poster p-fri" href="#fri"><span>Friday 1</span><b>Old Québec at sunset</b><img src="photos/chateau.webp" width="1200" height="800" alt="" loading="lazy" style="object-position:72% 50%"></a>
-      <a class="poster p-sat" href="#sat"><span>Saturday 2</span><b>Falls and city lights</b><img src="photos/ice-cone.webp" width="1000" height="1250" alt="" loading="lazy" style="object-position:50% 40%"></a>
+      <a class="poster p-fri" href="#fri"><span>Friday 1</span><b>Old Québec at sunset</b><img class="lt" src="photos/chateau.webp" width="1200" height="800" alt="" loading="lazy" style="object-position:72% 50%"><img class="dk" src="photos/chateau-night.webp" width="1500" height="1000" alt="" loading="lazy" style="object-position:64% 50%"></a>
+      <a class="poster p-sat" href="#sat"><span>Saturday 2</span><b>Falls and city lights</b><img class="lt" src="photos/ice-cone.webp" width="1000" height="1250" alt="" loading="lazy" style="object-position:50% 40%"><img class="dk" src="photos/ciel-night.webp" width="1400" height="933" alt="" loading="lazy" style="object-position:46% 50%"></a>
       <a class="poster p-sun" href="#sun"><span>Sunday 3</span><b>The easy way home</b><img src="photos/magog-lake.webp" width="1400" height="977" alt="" loading="lazy" style="object-position:30% 80%"></a>
     </nav>
   </div>
@@ -418,8 +487,8 @@ dialog::backdrop{background:#0e1b33cc}
           <li>Check in from 4 pm, check out by 11 am</li>
         </ul>
         <div class="alert" style="margin-top:20px">
-          <h3>You arrive after 1 am</h3>
-          <p>Expect to reach the hotel around <b>1:15 to 1:30 am on January 1</b>, later if roads are slow. Call before you leave so the room is held and you aren’t marked as a no-show.</p>
+          <h3>You arrive after midnight</h3>
+          <p>Expect to reach the hotel <b>between about 12:30 and 1:30 am on January 1</b>, later if the roads or the border are slow. Call before you leave so the room is held and you aren’t marked as a no-show.</p>
         </div>
         <p class="btns"><a class="btn main" href="tel:+14188331212"><svg class="i"><use href="#phone"/></svg>418-833-1212</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving"><svg class="i"><use href="#pin"/></svg>Directions</a></p>
         <p class="fine">Backup: Hôtel Lindbergh, <a href="tel:+14186534975">418-653-4975</a>. Quality Inn’s other number is <a href="tel:+18669557733">1-866-955-7733</a>. <a href="https://www.qualityinnlevis.com/en/">Hotel website</a></p>
@@ -439,8 +508,8 @@ dialog::backdrop{background:#0e1b33cc}
             <div class="goal" style="left:76.92%"><span>Goal $1,000</span></div>
           </div>
           <ul class="key">
-            <li style="--k:#2f6fa8">Hotel, gas, tolls, food and parking: $1,028</li>
-            <li style="--k:#c4700f">Things to do: <span data-fun>$141</span></li>
+            <li style="--k:var(--must)">Hotel, gas, tolls, food and parking: $1,028</li>
+            <li style="--k:var(--fun)">Things to do: <span data-fun>$141</span></li>
           </ul>
           <p style="margin-top:16px">The basics alone pass $1,000, so skipping activities can’t close the gap by itself. Everything except the hotel is an estimate.</p>
           <fieldset class="presets" data-presets>
@@ -480,16 +549,25 @@ dialog::backdrop{background:#0e1b33cc}
 </section>
 
 <!-- ========================== THURSDAY ========================== -->
-<section class="view night" id="thu" data-top="#0f2145" data-range="17-26" aria-labelledby="h-thu">
-  <header class="dayhead" style="--sky:linear-gradient(#0f2145,#1a4386)">
+<section class="view night" id="thu" data-top="#0f2145" data-top-dark="#0f2145" data-range="16-26" aria-labelledby="h-thu">
+  <header class="dayhead">
     <div class="wrap">
       <p class="date">Thursday, December 31</p>
       <h2 id="h-thu">The night drive</h2>
-      <p class="lede">Dinner at home, then about seven hours to Québec with stops. You wake up in Canada.</p>
+      <p class="lede">Dinner in the car, fireworks in the White Mountains at 7 if you make it, then on to Québec. You wake up in Canada.</p>
     </div>
     <img src="photos/magog-road.webp" width="1400" height="731" alt="A road curving past snowbanks and a barn under a deep blue winter sky" style="object-position:30% 50%">
   </header>
   <div class="part night">
+    <!-- The night can go two ways. data-way="show" or "skip" marks what belongs to only one of them. -->
+    <div class="wrap ways">
+      <fieldset class="presets" data-ways>
+        <legend>Two ways the night can go</legend>
+        <button type="button" value="show" aria-pressed="true">Fireworks at 7<span>Hotel about 1:20&nbsp;am</span></button>
+        <button type="button" value="skip" aria-pressed="false">Straight to Québec<span>Hotel about 12:30&nbsp;am</span></button>
+      </fieldset>
+      <p class="fine">You choose at Exit 28, around 6:30 pm. The plan below follows your choice.</p>
+    </div>
     <div class="wrap light" data-light></div>
     <ol class="wrap">
       <li class="stop" id="thu-pack">
@@ -497,34 +575,83 @@ dialog::backdrop{background:#0e1b33cc}
         <div class="bd">
           <ol class="do">
             <li>Both passports, car registration and insurance card.</li>
+            <li>A full tank of gas.</li>
+            <li>Thursday’s dinner, wrapped and ready to grab. Pick something easy to eat in the car.</li>
             <li>Phones charged, car charger, an offline map of Québec City, and your carrier’s Canada roaming checked.</li>
-            <li>Within reach: crackers, ginger candy, water, bags and wipes.</li>
+            <li>Within reach: crackers, ginger candy, water, bags, wipes and napkins.</li>
             <li>Winter kit and washer fluid.</li>
             <li>Blanket, boots, gloves, hats, non-alcoholic sparkling cider and two cups.</li>
           </ol>
           <p class="btns"><a class="btn main" href="#pack">Open the packing list</a></p>
-          <a class="call" href="tel:+14188331212" data-task="c-hotel"><svg class="i"><use href="#phone"/></svg><b><span class="n">Call the hotel first</span><span class="y">Hotel called</span></b><span>Say you’ll arrive around 1:30 am. <u>418-833-1212</u></span></a>
+          <a class="call" href="tel:+14188331212" data-task="c-hotel"><svg class="i"><use href="#phone"/></svg><b><span class="n">Call the hotel first</span><span class="y">Hotel called</span></b><span>Say you could arrive as late as 2&nbsp;am. <u>418-833-1212</u></span></a>
         </div>
       </li>
-      <li class="stop" id="thu-dinner" data-t="17:30-18:00 in">
-        <div class="hd"><time datetime="17:30">5:30 pm</time><h3>Dinner at home</h3></div>
-        <div class="bd"><p>Something plain and filling. Use the bathroom before you go.</p></div>
-      </li>
-      <li class="leg" data-t="18:00-19:30 car,19:40-21:00 car,21:15-21:50 car"><svg class="i"><use href="#car"/></svg><p><b>6:00 pm: about 3 hr 30 min to the border</b><small>221 miles. I-93 North from Medford, then I-91 North</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
       <li class="stop" id="thu-roads">
-        <div class="hd"><h3>Check the roads before you start</h3></div>
-        <div class="bd"><p>Snow and holiday traffic make this longer. Look at <a href="https://www.quebec511.info/">Québec 511</a> and the Massachusetts, New Hampshire and Vermont road reports. If a storm is coming, leave earlier or wait. All the times below move with you.</p></div>
+        <div class="hd"><h3>Check the roads and the show</h3></div>
+        <div class="bd">
+          <p>Do this Thursday before you leave work. If a storm is coming, skip the detour or wait. All the times below move with you.</p>
+          <p class="btns"><a class="btn" href="https://www.waterville.com/event-calendar/2026-nye-fireworks-show">Fireworks page</a><a class="btn" href="https://mass511.com/">Mass 511</a><a class="btn" href="https://newengland511.org/">New England 511</a><a class="btn" href="https://www.quebec511.info/">Québec 511</a></p>
+        </div>
       </li>
-      <li class="stop" id="thu-stretch" data-t="19:30-19:40 in">
-        <div class="hd"><time datetime="19:30">About 7:30 pm</time><h3>First stretch</h3><ul class="facts"><li><svg class="i"><use href="#clock"/></svg>10 min</li></ul></div>
-        <div class="bd"><p>Any open, lit rest area. Restroom, water, a snack. Stop sooner, or more often, if either of you needs it.</p></div>
+      <li class="stop" id="thu-leave" data-t="16:10-16:15 in">
+        <div class="hd"><time datetime="16:15">4:15 pm</time><h3>Leave with dinner in the car</h3></div>
+        <div class="bd">
+          <p>Home around 4:10. Grab the food, use the bathroom and go.</p>
+          <ol class="do">
+            <li>Eat on the way. The driver eats at the first stop.</li>
+            <li>Rather eat at home? Be out by 4:30. Google then puts you at the fireworks between 6:30 and 7:10, so you could miss the start.</li>
+          </ol>
+        </div>
       </li>
-      <li class="stop" id="thu-gas" data-t="21:00-21:15 in">
-        <div class="hd"><time datetime="21:00">About 9:00 pm</time><h3>Second stretch and gas</h3><ul class="facts"><li><svg class="i"><use href="#clock"/></svg>15 min</li></ul></div>
-        <div class="bd"><p>Fill the tank at your last stop before the border. Gas costs more in Québec.</p></div>
+      <li class="leg" data-t="16:15-17:30 car,17:40-18:30 car"><svg class="i"><use href="#car"/></svg><p><b>2 hr to 2 hr 50 min to the fireworks</b><small>122 miles. <span class="nb">I-93</span> North to Exit 28, then Route 49 East. That’s Google’s usual range for that hour, without stops.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Town+Square+at+Waterville+Valley%2C+33+Village+Rd%2C+Waterville+Valley%2C+NH+03215&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="thu-stretch" data-t="17:30-17:40 in">
+        <div class="hd"><time datetime="17:30">About 5:30 pm</time><h3>Quick stop in Hooksett</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm stop</li><li><svg class="i"><use href="#clock"/></svg>10 min at most</li></ul></div>
+        <div class="bd">
+          <p>Hooksett Welcome Center, on <span class="nb">I-93</span> North. Listed open 24 hours, with food and gas. Use the restroom, and the driver eats.</p>
+          <p class="tip"><b>Rolling again by 5:40</b> keeps the fireworks possible. Running behind, and nobody needs it? Drive on. If either of you does, stop here or sooner.</p>
+          <p class="btns"><button class="btn" type="button" data-look="hooksett"><svg class="i"><use href="#around"/></svg>What it looks like</button></p>
+        </div>
       </li>
-      <li class="stop" id="thu-border" data-t="21:50-22:05 car">
-        <div class="hd"><time datetime="21:50">About 9:50 pm</time><h3>Cross into Canada</h3><ul class="facts"><li><svg class="i"><use href="#clock"/></svg>15 min or more</li></ul></div>
+      <li class="stop" id="thu-choose" data-t="18:30-18:35 car">
+        <div class="hd"><time datetime="18:30">About 6:30 pm</time><h3>Choose at Exit 28</h3></div>
+        <div class="bd">
+          <ol class="do">
+            <li><b>There by 6:35?</b> Take the exit. The fireworks are 11 miles up Route 49, about 20 minutes.</li>
+            <li><b>Later than that, or tired?</b> Stay on <span class="nb">I-93</span>. You’d miss the start, and Québec City has its own fireworks at midnight.</li>
+          </ol>
+          <fieldset class="presets" data-ways>
+            <legend>Tap what you’re doing</legend>
+            <button type="button" value="show" aria-pressed="true">Fireworks at 7<span>Hotel about 1:20&nbsp;am</span></button>
+            <button type="button" value="skip" aria-pressed="false">Straight to Québec<span>Hotel about 12:30&nbsp;am</span></button>
+          </fieldset>
+          <p class="fine">The rest of the night changes to match.</p>
+        </div>
+      </li>
+
+      <li class="leg" data-way="show" data-t="18:35-18:55 car"><svg class="i"><use href="#car"/></svg><p><b>About 20 min</b> up Route 49 East<small>Stay on Route 49 both ways. GPS may suggest Tripoli Road or Sandwich Notch Road, and the resort says both are closed in winter.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Town+Square+at+Waterville+Valley%2C+33+Village+Rd%2C+Waterville+Valley%2C+NH+03215&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="thu-fireworks" data-way="show" data-t="18:55-19:30 out">
+        <div class="hd"><time datetime="19:00">7:00 pm</time><h3>Waterville Valley fireworks</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Outside</li><li><svg class="i"><use href="#clock"/></svg>About 30 min</li><li>Free</li></ul></div>
+        <div class="pix"><figure><div class="gv" data-google="waterville"><a href="https://www.google.com/maps/search/?api=1&amp;query=Town+Square+at+Waterville+Valley">See Town Square on Google</a></div><figcaption>Town Square on a winter evening, live from Google</figcaption></figure></div>
+        <div class="bd">
+          <p>Town Square, 33 Village Road. The resort says it’s the best place to watch, and that the show starts at 7 sharp over Corcoran Pond, right beside the square.</p>
+          <ol class="do">
+            <li>Park in the lots along Village Road. Coats, hats and gloves on before you get out.</li>
+            <li>Afterward, take photos by the lit trees. The Christmas market there is listed 4 to 8 pm.</li>
+            <li>Ask for a restroom. The next stop is about an hour away.</li>
+            <li>Back in the car by 7:30, even if there’s more to see. It keeps the rest of the night on time.</li>
+          </ol>
+        </div>
+      </li>
+      <li class="leg" data-way="show" data-t="19:30-20:25 car"><svg class="i"><use href="#car"/></svg><p><b>About 55 min</b> to Littleton<small>Back down Route 49, then <span class="nb">I-93</span> North</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Circle+K%2C+336+Cottage+St%2C+Littleton%2C+NH+03561&amp;travelmode=driving">Directions</a></li>
+      <li class="leg" data-way="skip" data-t="18:40-19:25 car" hidden><svg class="i"><use href="#car"/></svg><p><b>About 45 min</b> to Littleton<small>Stay on <span class="nb">I-93</span> North</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Circle+K%2C+336+Cottage+St%2C+Littleton%2C+NH+03561&amp;travelmode=driving">Directions</a></li>
+
+      <li class="stop" id="thu-gas" data-t="20:25-20:40 in" data-t-skip="19:25-19:35 in">
+        <div class="hd"><time datetime="20:25" data-way="show">About 8:25 pm</time><time datetime="19:25" data-way="skip" hidden>About 7:25 pm</time><h3>Gas and a stretch</h3><ul class="facts"><li data-way="show"><svg class="i"><use href="#clock"/></svg>15 min</li><li data-way="skip" hidden><svg class="i"><use href="#clock"/></svg>10 min</li></ul></div>
+        <div class="bd"><p>Littleton, New Hampshire. Circle K is right off Exit 41, and Sunoco is right off Exit 42. Both are listed open 24 hours. Fill the tank, because gas costs more in Québec.</p></div>
+      </li>
+      <li class="leg" data-t="20:40-21:50 car" data-t-skip="19:35-20:45 car"><svg class="i"><use href="#car"/></svg><p><b>About 1 hr 10 min</b> to the border<small>I-93 North into Vermont, then <span class="nb">I-91</span> North</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="thu-border" data-t="21:50-22:05 car" data-t-skip="20:45-21:00 car">
+        <div class="hd"><time datetime="21:50" data-way="show">About 9:50 pm</time><time datetime="20:45" data-way="skip" hidden>About 8:45 pm</time><h3>Cross into Canada</h3><ul class="facts"><li><svg class="i"><use href="#clock"/></svg>15 min or more</li></ul></div>
         <div class="bd">
           <p>Derby Line to Stanstead, open 24 hours.</p>
           <ol class="do">
@@ -533,32 +660,53 @@ dialog::backdrop{background:#0e1b33cc}
             <li>Declare any food you’re carrying.</li>
             <li>After the booth, speed signs are in km/h. 100 km/h is 62 mph.</li>
           </ol>
+          <p class="tip" data-way="skip" hidden><b>Through by 9:00?</b> The midnight fireworks are still possible. Later than that, take your time and don’t chase them.</p>
         </div>
       </li>
-      <li class="leg" data-t="22:05-23:00 car"><svg class="i"><use href="#car"/></svg><p><b>About 50 min</b> on Autoroute 55 North</p></li>
-      <li class="stop" id="thu-melbourne" data-t="23:00-23:10 in">
-        <div class="hd"><time datetime="23:00">About 11:00 pm</time><h3>Melbourne service area</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm stop</li><li><svg class="i"><use href="#clock"/></svg>10 min</li></ul></div>
+      <li class="leg" data-t="22:05-23:00 car" data-t-skip="21:00-21:55 car"><svg class="i"><use href="#car"/></svg><p><b>About 1 hour</b> on Autoroute 55 North</p></li>
+      <li class="stop" id="thu-melbourne" data-t="23:00-23:10 in" data-t-skip="21:55-22:00 in">
+        <div class="hd"><time datetime="23:00" data-way="show">About 11:00 pm</time><time datetime="21:55" data-way="skip" hidden>About 9:55 pm</time><h3>Melbourne service area</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm stop</li><li data-way="show"><svg class="i"><use href="#clock"/></svg>10 min</li><li data-way="skip" hidden><svg class="i"><use href="#clock"/></svg>5 min</li></ul></div>
         <div class="bd">
-          <p>1035 QC-243, Melbourne. Listed open 24 hours. Restroom and a stretch, then leave by 11:05 to reach the toast around midnight.</p>
+          <p>1035 QC-243, Melbourne. Listed open 24 hours. Restroom and a stretch. <span data-way="show">Leave by 11:10 to be parked for the toast at midnight.</span><span data-way="skip" hidden>Keep it short if you’re aiming for the midnight fireworks.</span></p>
           <p class="btns"><button class="btn" type="button" data-look="melbourne"><svg class="i"><use href="#around"/></svg>What it looks like</button></p>
         </div>
       </li>
-      <li class="leg" data-t="23:10-24:00 car"><svg class="i"><use href="#car"/></svg><p><b>About 1 hour</b> on A-55 North, then A-20 East</p></li>
-      <li class="stop" id="thu-toast" data-t="24:00-24:15 in">
+
+      <li class="leg" data-way="show" data-t="23:10-23:55 car"><svg class="i"><use href="#car"/></svg><p><b>About 45 min</b> on <span class="nb">A-55</span> North, then <span class="nb">A-20</span> East</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Madrid+2.0%2C+180+Rang+du+Moulin+Rouge%2C+Saint-L%C3%A9onard-d%27Aston%2C+QC&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="thu-toast" data-way="show" data-t="23:55-24:10 in">
         <div class="hd"><time datetime="2027-01-01T00:00">Midnight</time><h3>Toast the new year<span class="opt">Optional</span></h3><ul class="facts"><li><svg class="i"><use href="#clock"/></svg>15 min</li></ul></div>
         <div class="bd">
-          <p>La Porte de l’Érable, A-20 exit 228, 185 Rang 2, Saint-Louis-de-Blandford. Listed open 24 hours.</p>
+          <p>Madrid 2.0, <span class="nb">A-20</span> exit 202, Saint-Léonard-d’Aston. A big rest stop, listed open 24 hours.</p>
           <ol class="do">
             <li>Park in a lit spot and keep the car warm.</li>
             <li>Pour the non-alcoholic cider and take your first photo of 2027.</li>
+            <li>Early? La Porte de l’Érable, exit 228, is 20 minutes further and also listed open 24 hours.</li>
             <li>Running late? Don’t rush. Toast wherever you’re safely stopped.</li>
           </ol>
-          <p class="btns"><button class="btn" type="button" data-look="erable"><svg class="i"><use href="#around"/></svg>What it looks like</button></p>
+          <p class="btns"><button class="btn" type="button" data-look="madrid"><svg class="i"><use href="#around"/></svg>Madrid 2.0</button><button class="btn" type="button" data-look="erable"><svg class="i"><use href="#around"/></svg>La Porte de l’Érable</button></p>
         </div>
       </li>
-      <li class="leg" data-t="24:15-25:15 car"><svg class="i"><use href="#car"/></svg><p><b>About 1 hour</b> to the hotel<small>Stay on A-20 East past the bridges to the Lévis Centre-Ville exit. No bridge to cross tonight.</small></p></li>
-      <li class="stop" id="thu-hotel" data-t="25:15-25:45 in">
-        <div class="hd"><time datetime="2027-01-01T01:15">About 1:15 am</time><h3>Check in and sleep</h3></div>
+      <li class="leg" data-way="show" data-t="24:10-25:20 car"><svg class="i"><use href="#car"/></svg><p><b>About 1 hr 10 min</b> to the hotel<small>Stay on <span class="nb">A-20</span> East past the bridges to the Lévis Centre-Ville exit. No bridge to cross tonight.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
+
+      <li class="leg" data-way="skip" data-t="22:00-23:50 car" hidden><svg class="i"><use href="#car"/></svg><p><b>1 hr 50 min to 2 hr 20 min</b> to the Lévis lookout<small>A-55 North, then <span class="nb">A-20</span> East past the bridges. No bridge to cross tonight.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Terrasse+du+Chevalier-de-L%C3%A9vis%2C+5+Rue+William-Tremblay%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="thu-lookout" data-way="skip" data-t="23:50-24:15 out" hidden>
+        <div class="hd"><time datetime="2027-01-01T00:00">Midnight</time><h3>Québec City’s fireworks from Lévis<span class="opt">Maybe</span></h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Outside</li><li><svg class="i"><use href="#clock"/></svg>25 min</li><li>Free</li></ul></div>
+        <div class="pix"><figure><img src="photos/new-year.webp" width="1100" height="1100" alt="Gold, red and green fireworks bursting over bare trees and a crowd with raised hands" loading="lazy" style="aspect-ratio:1"><figcaption>Québec City’s New Year fireworks from inside the party, January 1, 2014</figcaption></figure></div>
+        <div class="bd">
+          <p>Terrasse du Chevalier-de-Lévis, 5 Rue William-Tremblay. It faces the Château across the river, about 8 minutes from your hotel. The city’s show is listed for midnight.</p>
+          <ol class="do">
+            <li>At best you’re here about 11:50. Google’s slower estimate is 12:20.</li>
+            <li>This isn’t an official viewing spot. You should see the higher bursts over the skyline, but it isn’t guaranteed.</li>
+            <li>Toast here with the non-alcoholic cider.</li>
+            <li>Past midnight already? Go straight to the hotel.</li>
+          </ol>
+          <p class="btns"><button class="btn" type="button" data-look="lookout"><svg class="i"><use href="#around"/></svg>What it looks like</button><a class="btn" href="https://www.kaleidoqc.ca/31decembre/">The city’s plans</a></p>
+        </div>
+      </li>
+      <li class="leg" data-way="skip" data-t="24:15-24:30 car" hidden><svg class="i"><use href="#car"/></svg><p><b>About 8 min</b> to the hotel</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
+
+      <li class="stop" id="thu-hotel" data-t="25:20-25:50 in" data-t-skip="24:30-25:00 in">
+        <div class="hd"><time datetime="2027-01-01T01:20" data-way="show">About 1:20 am</time><time datetime="2027-01-01T00:30" data-way="skip" hidden>About 12:30 am</time><h3>Check in and sleep</h3></div>
         <div class="bd">
           <p><b>Quality Inn &amp; Suites Lévis</b>, 5800 Rue des Arpents. Free parking.</p>
           <ol class="do">
@@ -574,14 +722,15 @@ dialog::backdrop{background:#0e1b33cc}
 </section>
 
 <!-- =========================== FRIDAY =========================== -->
-<section class="view day" id="fri" data-top="#d6eafe" data-range="8-20" aria-labelledby="h-fri">
-  <header class="dayhead" style="--sky:#d6eafe">
+<section class="view day" id="fri" data-top="#d6eafe" data-top-dark="#14162c" data-range="8-20" aria-labelledby="h-fri">
+  <header class="dayhead">
     <div class="wrap">
       <p class="date">Friday, January 1</p>
       <h2 id="h-fri">Old Québec at sunset</h2>
       <p class="lede">You drive in, park once and walk the rest. After every stretch outside there’s somewhere warm.</p>
     </div>
-    <img src="photos/chateau.webp" width="1200" height="800" alt="Château Frontenac above a snow-covered boardwalk with iron railings and lamp posts">
+    <img class="lt" src="photos/chateau.webp" width="1200" height="800" alt="Château Frontenac above a snow-covered boardwalk with iron railings and lamp posts">
+    <img class="dk" src="photos/chateau-night.webp" width="1500" height="1000" alt="Château Frontenac lit gold against a violet winter dusk" loading="lazy" style="object-position:58% 0">
   </header>
 
   <div class="part day">
@@ -596,7 +745,7 @@ dialog::backdrop{background:#0e1b33cc}
       </li>
       <li class="stop" id="fri-morning" data-t="9:30-11:45 in">
         <div class="hd"><time datetime="09:30">9:30 am</time><h3>Slow morning</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>At the hotel</li><li><svg class="i"><use href="#clock"/></svg>About 2 hours</li></ul></div>
-        <div class="bd"><p>You got in after 1 am, so rest or nap. The heated pool is listed open 7 am to 10 pm every day.</p></div>
+        <div class="bd"><p>You got in late, so rest or nap. The heated pool is listed open 7 am to 10 pm every day.</p></div>
       </li>
       <li class="stop" id="fri-ferry">
         <div class="hd"><time datetime="10:00">From 10:00 am</time><h3>Ride the ferry<span class="opt">Optional</span></h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Windy on deck</li><li><svg class="i"><use href="#clock"/></svg>About 12 min each way</li></ul></div>
@@ -639,16 +788,16 @@ dialog::backdrop{background:#0e1b33cc}
           <p class="btns"><button class="btn" type="button" data-look="garage"><svg class="i"><use href="#around"/></svg>See the garage sign</button></p>
         </div>
         <figure class="map">
-          <img src="photos/old-quebec-map.svg" width="620" height="635" alt="Map of Old Québec with the walking route from the garage to Place Royale, Petit-Champlain, the funicular, Dufferin Terrace, Rue du Trésor and La Bûche">
+          <img class="lt" src="photos/old-quebec-map.svg" width="620" height="635" alt="Map of Old Québec with the walking route from the garage to Place Royale, Petit-Champlain, the funicular, Dufferin Terrace, Rue du Trésor and La Bûche"><img class="dk" src="photos/old-quebec-map-dark.svg" loading="lazy" width="620" height="635" alt="Map of Old Québec with the walking route from the garage to Place Royale, Petit-Champlain, the funicular, Dufferin Terrace, Rue du Trésor and La Bûche">
           <svg viewBox="0 0 620 635" aria-hidden="true">
             <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <g stroke="#fff" stroke-width="11"><path d="M551 75l-17 4l15 65l-103 29l12 51l-13 3l8 36l-17 5l-2 26l24-6l7 23l12 12l-8 8l-3 37l-49 7l-2 3l7 178"/><path d="M360 379l-2-9l-13 2l8 10l4 128M353 415l-39-26l-28 12l-3 6l-31 11l-26 13l-3-7l-5 5l-2-6v-59v59l2 6l-61 33l1 5l-57 28l-26 20"/></g>
-              <g stroke="#17645a" stroke-width="5.500"><path d="M551 75l-17 4l15 65l-103 29l12 51l-13 3l8 36l-17 5l-2 26l24-6l7 23l12 12l-8 8l-3 37l-49 7l-2 3l7 178"/><path d="M360 379l-2-9l-13 2l8 10l4 128M353 415l-39-26l-28 12l-3 6l-31 11l-26 13l-3-7l-5 5l-2-6v-59v59l2 6l-61 33l1 5l-57 28l-26 20"/></g>
-              <path stroke="#fff" stroke-width="13" d="M414 381H358"/><path stroke="#e08a12" stroke-width="7" d="M414 381H358"/>
+              <g style="stroke:var(--case)" stroke-width="11"><path d="M551 75l-17 4l15 65l-103 29l12 51l-13 3l8 36l-17 5l-2 26l24-6l7 23l12 12l-8 8l-3 37l-49 7l-2 3l7 178"/><path d="M360 379l-2-9l-13 2l8 10l4 128M353 415l-39-26l-28 12l-3 6l-31 11l-26 13l-3-7l-5 5l-2-6v-59v59l2 6l-61 33l1 5l-57 28l-26 20"/></g>
+              <g style="stroke:var(--route)" stroke-width="5.500"><path d="M551 75l-17 4l15 65l-103 29l12 51l-13 3l8 36l-17 5l-2 26l24-6l7 23l12 12l-8 8l-3 37l-49 7l-2 3l7 178"/><path d="M360 379l-2-9l-13 2l8 10l4 128M353 415l-39-26l-28 12l-3 6l-31 11l-26 13l-3-7l-5 5l-2-6v-59v59l2 6l-61 33l1 5l-57 28l-26 20"/></g>
+              <path style="stroke:var(--case)" stroke-width="13" d="M414 381H358"/><path style="stroke:var(--lift)" stroke-width="7" d="M414 381H358"/>
             </g>
-            <text class="area" x="126" y="292">Upper Town</text><text class="area" x="505" y="270">Lower Town</text><text class="area" x="558" y="470" style="stroke:#a9c9df">River</text>
-            <text x="222" y="492" style="fill:#fff;stroke:#5f9c8d">Château</text>
-            <g fill="#17645a" stroke="#fff" stroke-width="2.500">
+            <text class="area" x="126" y="292">Upper Town</text><text class="area" x="505" y="270">Lower Town</text><text class="area" x="558" y="470" style="stroke:var(--river)">River</text>
+            <text x="222" y="492" style="fill:#fff;stroke:var(--park)">Château</text>
+            <g style="fill:var(--mark)" stroke="#fff" stroke-width="2.500">
               <circle cx="556" cy="75" r="16"/><circle cx="450" cy="293" r="16"/><circle cx="420" cy="562" r="16"/><circle cx="386" cy="381" r="16" fill="#b56a08"/><circle cx="357" cy="502" r="16"/><circle cx="216" cy="372" r="16"/><circle cx="74" cy="520" r="16"/>
               <circle cx="505" cy="408" r="14" fill="#2f6fa8"/>
             </g>
@@ -780,15 +929,16 @@ dialog::backdrop{background:#0e1b33cc}
 </section>
 
 <!-- ========================== SATURDAY ========================== -->
-<section class="view day" id="sat" data-top="#c4d2e1" data-range="8-20" aria-labelledby="h-sat">
-  <header class="dayhead" style="--sky:#c4d2e1">
+<section class="view day" id="sat" data-top="#c4d2e1" data-top-dark="#0f131b" data-range="8-20" aria-labelledby="h-sat">
+  <header class="dayhead">
     <div class="wrap">
       <p class="date">Saturday, January 2</p>
       <h2 id="h-sat">Falls and city lights</h2>
       <p class="lede">A driving day with two big views. The Ice Hotel at the end is a bonus, not a must.</p>
     </div>
     <!-- Tall photo on phones, wide photo on bigger screens; the falls stop below uses the other one -->
-    <picture><source media="(min-width:900px)" srcset="photos/falls.webp" width="1400" height="934"><img src="photos/ice-cone.webp" width="1000" height="1250" alt="Frozen Montmorency Falls, with a mound of ice at its foot and a suspension bridge across the top" style="object-position:50% 38%"></picture>
+    <picture class="lt"><source media="(min-width:900px)" srcset="photos/falls.webp" width="1400" height="934"><img src="photos/ice-cone.webp" width="1000" height="1250" alt="Frozen Montmorency Falls, with a mound of ice at its foot and a suspension bridge across the top" style="object-position:50% 38%"></picture>
+    <img class="dk" src="photos/ciel-night.webp" width="1400" height="933" alt="Grande Allée glowing gold through the city at night, seen from high above" loading="lazy">
   </header>
 
   <div class="part day">
@@ -936,8 +1086,8 @@ dialog::backdrop{background:#0e1b33cc}
 </section>
 
 <!-- =========================== SUNDAY =========================== -->
-<section class="view day" id="sun" data-top="#c1d2da" data-range="8-20" aria-labelledby="h-sun">
-  <header class="dayhead" style="--sky:#c1d2da">
+<section class="view day" id="sun" data-top="#c1d2da" data-top-dark="#131b26" data-range="8-20" aria-labelledby="h-sun">
+  <header class="dayhead">
     <div class="wrap">
       <p class="date">Sunday, January 3</p>
       <h2 id="h-sun">The easy way home</h2>
@@ -1001,7 +1151,7 @@ dialog::backdrop{background:#0e1b33cc}
     </ol>
   </div>
 
-  <div style="height:110px;background:linear-gradient(#f6f9fc,#fbe3b5 60%,#f8d398)"></div>
+  <div class="dim"></div>
   <div class="sunset"><svg aria-hidden="true"><use href="#dusk"/></svg><div class="wrap"><p>Sunset on the road<small>About 4:20 pm. The last stretch is in the dark.</small></p></div></div>
 
   <div class="part night">
@@ -1015,7 +1165,7 @@ dialog::backdrop{background:#0e1b33cc}
 </section>
 
 <!-- ============================ TO DO ============================ -->
-<section class="view day" id="todo" data-top="#dfebf5" aria-labelledby="h-todo">
+<section class="view day" id="todo" data-top="#dfebf5" data-top-dark="#1e2f41" aria-labelledby="h-todo">
   <header class="todohead"><div class="wrap">
     <h2 id="h-todo">Before you go</h2>
     <p class="lede">Tick a call off here and it turns green on the day it’s for. Ticks are saved on this device only.</p>
@@ -1024,7 +1174,7 @@ dialog::backdrop{background:#0e1b33cc}
   <div class="block wrap" id="calls" style="padding-top:30px">
     <h3 class="head2">Calls to make</h3>
     <ul class="todo" style="margin-top:12px">
-      <li><label><input type="checkbox" id="c-hotel"><div><h4>Hotel</h4><p>Hold the room for a 1:15 to 1:30 am arrival, and check the booking is in their system. Ask for January 1 breakfast and pool hours.</p></div></label><p class="btns"><a class="btn main" href="tel:+14188331212"><svg class="i"><use href="#phone"/></svg>418-833-1212</a></p></li>
+      <li><label><input type="checkbox" id="c-hotel"><div><h4>Hotel</h4><p>Hold the room for an arrival as late as 2&nbsp;am on January 1, and check the booking is in their system. Ask for January 1 breakfast and pool hours.</p></div></label><p class="btns"><a class="btn main" href="tel:+14188331212"><svg class="i"><use href="#phone"/></svg>418-833-1212</a></p></li>
       <li><label><input type="checkbox" id="c-buche"><div><h4>La Bûche</h4><p>Table for two, January 1 at 5:00. Which dishes have no pork and no alcohol?</p></div></label><p class="btns"><a class="btn main" href="tel:+14186947272"><svg class="i"><use href="#phone"/></svg>418-694-7272</a></p></li>
       <li><label><input type="checkbox" id="c-ciel"><div><h4>Ciel!</h4><p>Window table for two, January 2 at 3:30. Is the main menu on then? Which dishes are fully cooked, with no pork or wine?</p></div></label><p class="btns"><a class="btn main" href="tel:+14186405802"><svg class="i"><use href="#phone"/></svg>418-640-5802</a></p></li>
       <li><label><input type="checkbox" id="c-jan1"><div><h4>Open January 1?</h4><p>Three quick ones for Friday: Tim Hortons, the taffy shop and the funicular.</p></div></label><p class="btns"><a class="btn" href="tel:+14185241759"><svg class="i"><use href="#phone"/></svg>Tim Hortons</a><a class="btn" href="tel:+14186925875"><svg class="i"><use href="#phone"/></svg>Taffy shop</a><a class="btn" href="tel:+14186921132"><svg class="i"><use href="#phone"/></svg>Funicular</a></p></li>
@@ -1045,7 +1195,8 @@ dialog::backdrop{background:#0e1b33cc}
       <li><label><input type="checkbox" id="p-car"><span>Car: tire tread, winter washer fluid, ice scraper, small shovel, blanket, flashlight and jumper cables</span></label></li>
       <li><label><input type="checkbox" id="p-money"><span>A card with no foreign fees, and about CA$40 in cash. The funicular takes cash only.</span></label></li>
       <li><label><input type="checkbox" id="p-snack"><span>Water, crackers, ginger candy and any medicine, within reach in the car</span></label></li>
-      <li><label><input type="checkbox" id="p-road"><span>Road check on Thursday, and again before each long drive</span></label><p class="btns"><a class="btn" href="https://www.quebec511.info/">Québec 511</a></p></li>
+      <li><label><input type="checkbox" id="p-eat"><span>Wednesday night: a full tank, and Thursday’s dinner wrapped to eat in the car</span></label></li>
+      <li><label><input type="checkbox" id="p-road"><span>Roads and fireworks checked on Thursday, then roads again before each long drive</span></label><p class="btns"><a class="btn" href="https://www.waterville.com/event-calendar/2026-nye-fireworks-show">Fireworks page</a><a class="btn" href="https://newengland511.org/">New England 511</a><a class="btn" href="https://www.quebec511.info/">Québec 511</a></p></li>
       <li><label><input type="checkbox" id="p-page"><span>This page opened once on each phone. After that it works without a signal, apart from the live Google views.</span></label></li>
     </ul>
   </div>
@@ -1054,7 +1205,7 @@ dialog::backdrop{background:#0e1b33cc}
     <h3 class="head2">Good to know</h3>
     <div class="two even facts2">
       <div><h4>Ordering in French</h4><p>A card you can show your server: no pork, no alcohol, everything cooked through.</p><p class="btns"><button class="btn main" type="button" data-card><svg class="i"><use href="#talk"/></svg>Open the French card</button></p></div>
-      <div><h4>“Listed” isn’t confirmed</h4><p>It means a website says so. Holiday hours change, so the calls above still matter. Drive times are estimates without snow or holiday traffic.</p></div>
+      <div><h4>“Listed” isn’t confirmed</h4><p>It means a website says so. Holiday hours change, so the calls above still matter. Drive times are estimates. Thursday’s follow Google’s usual range for that hour, without snow or a slow border.</p></div>
       <div><h4>Checked on December 26</h4><ul class="plain">
         <li><a href="https://www.quebec-cite.com/en/restaurants-quebec-city/restaurants-open-holidays">Restaurants open January 1</a> and the <a href="https://www.quebec-cite.com/en/what-to-do-quebec-city/events/christmas-at-the-quartier-petit-champlain">Petit-Champlain choirs</a></li>
         <li><a href="https://www.bfly.ca/en/quebec/schedule-and-pricings/">BFLY</a> hours and prices</li>
@@ -1062,10 +1213,12 @@ dialog::backdrop{background:#0e1b33cc}
         <li>Menus at <a href="https://www.restolabuche.com/pdf/Menu2026.pdf?v=octobre">La Bûche</a> and <a href="https://cielbistrobar.com/#/menus/ciel_le_menu/">Ciel!</a></li>
         <li><a href="https://www.traversiers.com/en/our-ferries/quebec-city-levis-ferry/fares">Ferry</a> times and fares, and the <a href="https://funiculaire.ca/">funicular</a> fare</li>
         <li><a href="https://www.ville.quebec.qc.ca/citoyens/mobilite/stationnement/copilote-plus/">Free city parking</a> on January 1</li>
+        <li>Waterville Valley <a href="https://www.waterville.com/event-calendar/2026-nye-fireworks-show">fireworks</a> and <a href="https://www.waterville.com/getting-here">winter directions</a>, and Québec City’s <a href="https://www.kaleidoqc.ca/31decembre/">midnight show</a>, on December 27</li>
       </ul></div>
       <div><h4>Still not confirmed</h4><ul class="plain">
         <li>Your tables at La Bûche and Ciel!</li>
         <li>The late check-in</li>
+        <li>How long the Waterville Valley fireworks last, and how much of Québec City’s you can see from Lévis</li>
         <li>January 1 hours for Tim Hortons, the taffy shop and the funicular</li>
         <li>The falls cable car, and lunch at the Manoir</li>
         <li>Whether the Ice Hotel is open and finished</li>
@@ -1084,6 +1237,8 @@ dialog::backdrop{background:#0e1b33cc}
     <ul class="credits">
       <li><a href="https://commons.wikimedia.org/wiki/File:Christmas_tree_on_Place_Royale,_Quebec_City.tif">Christmas tree on Place Royale</a> by Wilfredo Rodríguez, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_et_terrasse_Dufferin_(hiver).JPG">Château Frontenac and Dufferin Terrace</a> by Carogeraud, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_at_blue_hour_in_winter,_Quebec_City.jpg">Château Frontenac at blue hour</a> by Wilfredo Rodríguez, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Jour_de_l%27an_feux_d%27artifice,_Qu%C3%A9bec.jpg">New Year fireworks in Québec City</a> by Rubisco4, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Ferry_Alphonse-Desjardins_crossing_the_icy_Saint_Lawrence.jpg">Lévis ferry</a> by Wilfredo Rodríguez, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Place_Royale_in_winter_with_the_Maison_Le_Picart,_Quebec_City.jpg">Place Royale in winter</a> by Wilfredo Rodríguez, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Fresque_Des_Quebecois_(2934484763).jpg">Fresque des Québécois</a> by Reading Tom, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
@@ -1165,10 +1320,9 @@ function show() {
     if (open) spot[open.id] = scrollY;
     views.forEach(v => { v.hidden = v !== view; });
     tabs.forEach(a => a.hash === '#' + view.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    $('meta[name=theme-color]').content = view.dataset.top;
     if (target && target !== view) target.scrollIntoView();
     else if (view !== open) scrollTo(0, spot[view.id] || 0);
-    open = view;
+    open = view; paintTop();
   };
   if (open && open !== view && document.startViewTransition) document.startViewTransition(swap); else swap();
 }
@@ -1176,6 +1330,23 @@ history.scrollRestoration = 'manual';
 addEventListener('hashchange', show);
 // Tapping the page you're already on takes you to its top
 tabs.forEach(a => a.addEventListener('click', e => { if (open && a.hash === '#' + open.id) { e.preventDefault(); history.replaceState(null, '', a.hash); scrollTo(0, 0); } }));
+
+/* ---------- Light and dark ----------
+   Follows the phone until you tap the button. Tapping back to what the phone uses hands it back to the phone. */
+const page = document.documentElement, phone = matchMedia('(prefers-color-scheme:dark)');
+const paintTop = () => { if (open) $('meta[name=theme-color]').content = page.dataset.theme === 'dark' ? open.dataset.topDark : open.dataset.top; };
+const modes = $$(':is(.cover,.dayhead,.todohead) .wrap').map(w => { const b = el('button', { className: 'mode', type: 'button', title: 'Dark version' }); b.setAttribute('aria-label', 'Dark version'); w.append(b); return b; });
+function paintTheme(theme) {
+  page.dataset.theme = theme;
+  modes.forEach(b => { b.innerHTML = `<svg class="i"><use href="#${theme === 'dark' ? 'sun-up' : 'moon'}"/></svg>`; b.setAttribute('aria-pressed', theme === 'dark'); });
+  paintTop();
+}
+modes.forEach(b => b.addEventListener('click', () => {
+  const next = page.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { if ((next === 'dark') === phone.matches) localStorage.removeItem('quebec-theme'); else localStorage.setItem('quebec-theme', next); } catch {}
+  if (document.startViewTransition) document.startViewTransition(() => paintTheme(next)); else paintTheme(next);
+}));
+phone.addEventListener('change', () => { let pick; try { pick = localStorage.getItem('quebec-theme'); } catch {} if (!pick) paintTheme(phone.matches ? 'dark' : 'light'); });
 
 /* ---------- To-do ticks, shared with the call buttons on each day ---------- */
 const TICKS = 'quebec-todo-2', done = store(TICKS) || {};
@@ -1187,18 +1358,37 @@ function paintTicks() {
 const callsLeft = () => $$('#calls input').filter(c => !done[c.id]).length;
 $$('.todo input').forEach(c => c.addEventListener('change', () => { done[c.id] = c.checked; store(TICKS, done); paintTicks(); paintNext(); }));
 
+/* ---------- Thursday can go two ways ----------
+   data-way="show" (fireworks) or "skip" (straight through) marks what belongs to only one of them.
+   Stops in both keep their fireworks times in data-t and their straight-through times in data-t-skip. */
+let way = store('quebec-way') || 'show';
+const runs = s => (way === 'skip' && s.dataset.tSkip) || s.dataset.t;
+const when = s => $('time:not([hidden])', s).lastChild.textContent;
+function paintWay() {
+  $$('[data-way]').forEach(n => { n.hidden = n.dataset.way !== way; });
+  $$('[data-ways] button').forEach(b => b.setAttribute('aria-pressed', b.value === way));
+}
+$$('[data-ways] button').forEach(b => b.addEventListener('click', () => {
+  const y = b.getBoundingClientRect().top;
+  way = b.value;
+  if (nowMs() >= LEAVE) store('quebec-way', way); // before the trip it's only a look, so Thursday starts with the fireworks
+  paintWay(); paintLight($('#thu [data-light]')); listStops(); paintNext();
+  scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' }); // the button stays under your thumb
+}));
+paintWay();
+
 /* ---------- Light and warmth bar, drawn from each stop's data-t times ---------- */
 const SUN = { dawn: 415, rise: 450, gold: 915, set: 967, dusk: 1002 }; // Québec City, January 1, in minutes after midnight
 const SKY = [[0, '#16294f'], [380, '#16294f'], [SUN.dawn, '#6f6a9e'], [SUN.rise, '#f0b48c'], [500, '#9cc3e2'], [840, '#a9cbe5'], [SUN.gold, '#f6cf8c'], [SUN.set, '#e58d6d'], [SUN.dusk, '#5a4c84'], [1060, '#16294f'], [1800, '#16294f']];
 const spell = m => (m >= 60 ? Math.floor(m / 60) + ' hr ' : '') + (m % 60 ? m % 60 + ' min' : '');
 const clock = h => (h % 12 || 12) + (h % 24 < 12 ? ' am' : ' pm');
-$$('[data-light]').forEach(box => {
+function paintLight(box) {
   const view = box.closest('.view'), [from, to] = view.dataset.range.split('-').map(h => h * 60), at = m => (m - from) / (to - from) * 100;
   const total = { out: 0, in: 0, car: 0 }, bar = el('div', { className: 'lbar' });
   const sky = el('div', { className: 'sky' });
   sky.style.background = `linear-gradient(90deg,${SKY.map(([m, c]) => c + ' ' + at(m).toFixed(1) + '%').join(',')})`;
   bar.append(sky);
-  $$('[data-t]', view).forEach(s => s.dataset.t.split(',').forEach(run => {
+  $$('[data-t]', view).filter(s => !s.hidden).forEach(s => runs(s).split(',').forEach(run => {
     const [time, kind] = run.split(' '), [a, b] = time.split('-').map(mins);
     total[kind] += b - a;
     const seg = el('i', { className: 's ' + kind });
@@ -1207,7 +1397,7 @@ $$('[data-light]').forEach(box => {
   }));
   for (let h = from / 60 + 1; h < to / 60; h++) {
     const t = el('i', { className: 't' }); t.style.left = at(h * 60) + '%'; bar.append(t);
-    if ((h - from / 60) % 3 === 1) { const l = el('span', { className: 'h', textContent: h === 24 ? 'midnight' : h === 12 ? 'noon' : clock(h) }); l.style.left = at(h * 60) + '%'; bar.append(l); }
+    if (h % 3 === 0) { const l = el('span', { className: 'h', textContent: h === 24 ? 'midnight' : h === 12 ? 'noon' : clock(h) }); l.style.left = at(h * 60) + '%'; bar.append(l); }
   }
   bar.setAttribute('aria-hidden', 'true');
   const key = el('ul', { className: 'lkey' });
@@ -1215,18 +1405,23 @@ $$('[data-light]').forEach(box => {
     if (total[kind]) key.append(el('li', { innerHTML: `<i class="${kind}"></i><span><b>${spell(total[kind])}</b> ${words}</span>` }));
   // Tap a line to jump to that stop
   const plan = el('ol', { className: 'plan' });
-  $$('.stop:not(#thu-pack)', view).filter(s => $('time', s)).forEach(s => {
+  $$('.stop:not(#thu-pack)', view).filter(s => !s.hidden && $('time', s)).forEach(s => {
     const cold = $('.facts .c', s), badge = $('.opt', s);
-    plan.append(el('li', { innerHTML: `<a href="#${s.id}"><time>${$('time', s).textContent.replace(/^(About|From) /, '')}</time><span><b>${$('h3', s).firstChild.textContent}</b>${badge ? ` <small>${badge.textContent.toLowerCase()}</small>` : ''}</span>${cold || $('.facts .w', s) ? `<svg class="i ${cold ? 'c' : 'w'}"><use href="#${cold ? 'snow' : 'cup'}"/></svg>` : ''}</a>` }));
+    plan.append(el('li', { innerHTML: `<a href="#${s.id}"><time>${when(s).replace(/^(About|From) /, '')}</time><span><b>${$('h3', s).firstChild.textContent}</b>${badge ? ` <small>${badge.textContent.toLowerCase()}</small>` : ''}</span>${cold || $('.facts .w', s) ? `<svg class="i ${cold ? 'c' : 'w'}"><use href="#${cold ? 'snow' : 'cup'}"/></svg>` : ''}</a>` }));
     plan.lastChild.dataset.for = s.id;
   });
-  box.append(el('h3', { textContent: view.id === 'thu' ? 'Your night at a glance' : 'Your day at a glance' }), bar, key, plan);
-});
+  box.replaceChildren(el('h3', { textContent: view.id === 'thu' ? 'Your night at a glance' : 'Your day at a glance' }), bar, key, plan);
+}
+$$('[data-light]').forEach(paintLight);
 
 /* ---------- Google 360 views ----------
    These are the embed codes from Google Maps' own Share button: key, latitude, longitude, heading, pitch, zoom. */
 const GOOGLE = {
   hotel: ['Quality Inn & Suites Lévis', 'Quality Inn & Suites 5800 Rue des Arpents Lévis', 'hHno5rUFdmcGGwU1YVCOlg', 46.7861415, -71.1571996, 98, 6],
+  hooksett: ['Hooksett Welcome Center', 'Hooksett Welcome Center - Northbound', 'SRYdXPtYxMpm6Si5PL_guA', 43.1110859, -71.4762132, 95, 4],
+  waterville: ['Town Square, Waterville Valley', 'Town Square at Waterville Valley', 'CAoSF0NJSE0wb2dLRUlDQWdJQzRyNTY4amdF', 43.950501, -71.505002, 262, 8, .6],
+  madrid: ['Madrid 2.0', 'Madrid 2.0 Saint-Léonard-d’Aston', 'sftA07iO61rOhS5knr195g', 46.0574738, -72.3125842, 35, 4],
+  lookout: ['Terrasse du Chevalier-de-Lévis', 'Terrasse du Chevalier-de-Lévis', 'CAoSHENJQUJJaEMwbTYwV3RaZXdiU0VXSUxzS2FiU1E.', 46.805667, -71.1864413, 288, 3],
   melbourne: ['Melbourne service area', 'Aire de service de Melbourne 1035 QC-243', 'yabBKO7VNQzwonO3quTV4Q', 45.6359379, -72.1439745, 345, 0],
   erable: ['La Porte de l’Érable', 'Halte routière La Porte de l’Érable sortie 228', 'd63_9ZJt2Wy35bOv9G__hA', 46.2187656, -72.0534172, 245, 3],
   tims: ['Tim Hortons', 'Tim Hortons 589 Boulevard Wilfrid-Hamel Québec', 'CAoSFkNJSE0wb2dLRUlDQWdJQ0I1OWVxS3c.', 46.8167654, -71.2499222, 52, -2],
@@ -1299,23 +1494,25 @@ $$('[data-skip]').forEach(b => b.addEventListener('click', () => { const skip = 
 
 /* ---------- Now and next ----------
    Québec and Medford share a time zone. Add ?now=2027-01-01T15:10 to the address to preview any moment. */
-const DAYS = { thu: '2026-12-31', fri: '2027-01-01', sat: '2027-01-02', sun: '2027-01-03' };
-const stops = Object.entries(DAYS).flatMap(([id, date]) => $$('.stop[data-t]', $('#' + id)).map(s => {
-  const [a, b] = s.dataset.t.split(' ')[0].split('-').map(mins), day = Date.parse(date + 'T00:00:00-05:00');
-  return { s, start: day + a * 6e4, end: day + b * 6e4, name: $('h3', s).firstChild.textContent, time: $('time', s).textContent.replace(/^About /, '') };
-}));
+const DAYS = { thu: '2026-12-31', fri: '2027-01-01', sat: '2027-01-02', sun: '2027-01-03' }, LEAVE = Date.parse('2026-12-31T16:15:00-05:00');
+let stops;
+const listStops = () => { stops = Object.entries(DAYS).flatMap(([id, date]) => $$('.stop[data-t]', $('#' + id)).filter(s => !s.hidden).map(s => {
+  const [a, b] = runs(s).split(' ')[0].split('-').map(mins), day = Date.parse(date + 'T00:00:00-05:00');
+  return { s, start: day + a * 6e4, end: day + b * 6e4, name: $('h3', s).firstChild.textContent, time: when(s).replace(/^About /, '') };
+})); };
+listStops();
 const preview = new URLSearchParams(location.search).get('now');
 const nowMs = () => preview ? Date.parse(preview + ':00-05:00') : Date.now();
 function paintNext() {
-  const box = $('#next'), now = nowMs(), leave = Date.parse('2026-12-31T18:00:00-05:00');
+  const box = $('#next'), now = nowMs();
   const current = stops.find(x => now >= x.start && now < x.end), next = stops.find(x => x.start > now);
   $$('.now').forEach(s => s.classList.remove('now'));
   if (current) [current.s, $(`[data-for="${current.s.id}"]`)].forEach(n => n.classList.add('now'));
   const link = (href, text, main) => el('a', { className: 'btn' + (main ? ' main' : ''), href, textContent: text });
   let title, text, links;
   if (now < stops[0].start) {
-    const days = Math.round((Date.parse(new Date(leave).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' })) - Date.parse(new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' }))) / 864e5), n = callsLeft();
-    title = days > 1 ? `You leave in ${days} days` : days === 1 ? 'You leave tomorrow at 6 pm' : 'You leave today at 6 pm';
+    const days = Math.round((Date.parse(new Date(LEAVE).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' })) - Date.parse(new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' }))) / 864e5), n = callsLeft();
+    title = days > 1 ? `You leave in ${days} days` : days === 1 ? 'You leave tomorrow at 4:15 pm' : 'You leave today at 4:15 pm';
     text = n ? `${n === 1 ? 'One call' : n + ' calls'} still to make. Start with the hotel.` : 'All your calls are made. Check the roads before you go.';
     links = n ? [link('#calls', 'See the calls', true), link('#pack', 'Packing list')] : [link('#pack', 'Packing list', true), link('#thu', 'Thursday')];
   } else if (next || current) {
@@ -1330,7 +1527,7 @@ function paintNext() {
 }
 $$('.stop[data-t] time').forEach(t => t.prepend(el('span', { className: 'now-tag', textContent: 'Now' })));
 
-paintTicks(); paintBudget(); paintNext(); show();
+paintTheme(page.dataset.theme); paintTicks(); paintBudget(); paintNext(); show();
 setInterval(paintNext, 6e4);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) paintNext(); });
 
