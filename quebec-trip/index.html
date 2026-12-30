@@ -115,8 +115,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .next .btns{margin-top:15px}
 .next .btn{border-color:#ffffff4d;color:#fff}.next .btn.main{background:var(--lamp);border-color:var(--lamp);color:#10233d}
 
-/* Thursday's two ways */
+/* Choices that change the plan below them */
 .ways{padding-top:24px}.ways .presets{margin-top:0;max-width:560px}
+.plans{margin-top:22px}
+.presets button{display:flex;flex-direction:column}
 .nb{white-space:nowrap}
 
 /* Light or dark, in the corner of every header */
@@ -278,6 +280,7 @@ figure .shot{position:relative;display:block}
 .costs tr{border-bottom:1px solid var(--rule)}
 .costs small{display:block;color:var(--soft);font-size:17px}
 .costs label{cursor:pointer}
+.costs a{color:inherit;text-decoration:none}.costs a b{font-weight:400}.costs a u{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
 .costs tr.off td{text-decoration:line-through;color:var(--soft)}
 input[type=checkbox]{appearance:none;flex:none;width:26px;height:26px;margin:-1px 0 0;border:2px solid var(--soft);border-radius:6px;background:var(--box);cursor:pointer}
 input[type=checkbox]:checked{border-color:var(--mark);background:var(--mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.6 4.6L19 7.4'/%3E%3C/svg%3E") center/20px no-repeat}
@@ -365,6 +368,8 @@ dialog::backdrop{background:#0e1b33cc}
   .stopsat{grid-template-columns:1fr}
   .two{grid-template-columns:minmax(0,11fr) minmax(0,14fr);column-gap:72px}
   .two.even{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:repeat(4,1fr)}
+  #sat-pick .presets{max-width:760px}
   dialog{width:min(1100px,92vw);height:min(760px,88dvh);margin:auto;border-radius:9px}
   #card{width:min(680px,92vw)}
 }
@@ -474,12 +479,25 @@ dialog::backdrop{background:#0e1b33cc}
     </nav>
   </div>
 
+  <section class="block wrap" id="pick" style="padding-bottom:0">
+    <h2 class="head2">Choose your pace</h2>
+    <p class="lede">Every version keeps the famous photo stops and both dinners, and needs less than an hour outside across Friday and Saturday. What changes is how you spend the time in between.</p>
+    <fieldset class="presets plans" data-plans>
+      <legend class="sr">Four versions of the trip</legend>
+      <button type="button" data-plan="museum bfly aura" aria-pressed="true">Warm and full<span>Art museum, butterflies and a light show. $1,233</span></button>
+      <button type="button" data-plan="rest nap home" aria-pressed="false">Extra rest<span>A nap both afternoons and an early Saturday night. $1,099</span></button>
+      <button type="button" data-plan="rest basilica home" data-without="ferry cable" aria-pressed="false">Lowest cost<span>A nap, a free basilica, and no ferry or cable car. $1,065</span></button>
+      <button type="button" data-plan="museum bfly ice" aria-pressed="false">With the Ice Hotel<span>Adds 45 min in the cold, on your feet. $1,214</span></button>
+    </fieldset>
+    <p class="fine">Or mix your own: <a href="#fri-pick">Friday has one choice</a> and <a href="#sat-pick">Saturday has two</a>. The days, the calls and the budget all follow what you pick. It’s saved on this device only.</p>
+  </section>
+
   <section class="block wrap" id="hotel">
     <h2 class="head2">Where you sleep</h2>
     <div class="two" style="margin-top:22px">
       <div>
         <p><b>Quality Inn &amp; Suites Lévis</b><br>5800 Rue des Arpents, Lévis</p>
-        <p style="margin-top:10px">US$582.75 for three nights, tax included. It’s across the river, about 20 to 25 minutes by car from Old Québec.</p>
+        <p style="margin-top:10px">US$582.75 for three nights, tax included. It’s across the river from Old Québec: 28 to 50 minutes by the bridge on Google’s usual range, or a short drive and a 12-minute ferry.</p>
         <ul class="plain" style="margin-top:10px">
           <li>Free hot breakfast, listed 6 to 9:30 on weekdays and 7 to 10 on weekends</li>
           <li>Free parking</li>
@@ -502,43 +520,41 @@ dialog::backdrop{background:#0e1b33cc}
       <h2 class="head2">What it costs</h2>
       <div class="two">
         <div>
-          <p class="total"><b data-total>$1,169</b><span>for two, in US dollars.<br><span data-over>$169 over your $1,000 goal.</span></span></p>
-          <div class="bar" role="img" data-bar aria-label="Estimated total $1,169: $1,028 for the hotel, gas, tolls, food and parking, and $141 for things to do. The goal is $1,000.">
-            <i class="must" style="width:79.06%"></i><i class="fun" style="left:79.06%;width:10.85%"></i>
+          <p class="total"><b data-total>$1,233</b><span>for two, in US dollars.<br><span data-over>$233 over your $1,000 goal.</span></span></p>
+          <div class="bar" role="img" data-bar aria-label="Estimated total $1,233: $1,028 for the hotel, gas, tolls, food and parking, and $205 for things to do. The goal is $1,000.">
+            <i class="must" style="width:79.06%"></i><i class="fun" style="left:79.06%;width:15.77%"></i>
             <div class="goal" style="left:76.92%"><span>Goal $1,000</span></div>
           </div>
           <ul class="key">
             <li style="--k:var(--must)">Hotel, gas, tolls, food and parking: $1,028</li>
-            <li style="--k:var(--fun)">Things to do: <span data-fun>$141</span></li>
+            <li style="--k:var(--fun)">Things to do: <span data-fun>$205</span></li>
           </ul>
           <p style="margin-top:16px">The basics alone pass $1,000, so skipping activities can’t close the gap by itself. Everything except the hotel is an estimate.</p>
-          <fieldset class="presets" data-presets>
-            <legend>Try a plan</legend>
-            <button type="button" data-skip="" aria-pressed="true">Everything<span>$1,169</span></button>
-            <button type="button" data-skip="maze" aria-pressed="false">All the big ones<span>$1,158, no maze</span></button>
-            <button type="button" data-skip="ice" aria-pressed="false">Skip the Ice Hotel<span>$1,124</span></button>
-            <button type="button" data-skip="ice maze bfly cable" aria-pressed="false">Fewest paid stops<span>$1,065</span></button>
-          </fieldset>
+          <p style="margin-top:10px">The total follows your choices. <a href="#pick">Change the whole version</a>, or tap a choice in the list.</p>
           <div class="tip" style="margin-top:24px">
-            <p><b>Best trade:</b> skip the Ice Hotel. You keep Dufferin Terrace, the falls and Ciel!, and lose a cold, late drive.</p>
-            <p style="margin-top:10px"><b>Park free on January 1.</b> The city says its street spaces and lots cost nothing that day. The Quai Chouinard lot, where Rue Dalhousie meets Rue du Marché-Champlain, is a city lot in winter and sits right by your walk. Read the sign before you leave the car.</p>
+            <p data-way="aura"><b>Best trade:</b> an early night on Saturday instead of AURA saves $64. You keep every photo stop, the falls and Ciel!.</p>
+            <p data-way="ice" hidden><b>Best trade:</b> skip the Ice Hotel. You save $45 and a cold, late drive, and keep every photo stop, the falls and Ciel!.</p>
+            <p data-way="home" hidden><b>Best trade:</b> you’ve made it. The early night saves $64 over AURA and keeps every photo stop.</p>
+            <p style="margin-top:10px"><b>Park free on January 1.</b> The city says its street spaces and lots cost nothing that day. That includes the Quai Chouinard lot, right where your walk starts. Read the sign before you leave the car.</p>
           </div>
         </div>
         <div>
           <table class="costs">
-            <caption class="sr">Estimated costs in US dollars. Untick a stop to see the total without it.</caption>
+            <caption class="sr">Estimated costs in US dollars. Untick a stop to see the total without it. Your choices for Friday and Saturday are listed with a link to change them.</caption>
             <tbody>
               <tr><th scope="row"><div><span>Hotel, 3 nights with tax<small>Price confirmed</small></span></div></th><td>$582.75</td></tr>
               <tr><th scope="row"><div>Food</div></th><td>$275</td></tr>
               <tr><th scope="row"><div>Gas</div></th><td>$130</td></tr>
               <tr><th scope="row"><div>City parking</div></th><td>$30</td></tr>
               <tr><th scope="row"><div>Tolls</div></th><td>$10</td></tr>
-              <tr><th scope="row"><label><input type="checkbox" checked data-cost="ice" value="45"><span>Ice Hotel<small>Optional. $56 if you pay at the door</small></span></label></th><td>$45</td></tr>
-              <tr><th scope="row"><label><input type="checkbox" checked data-cost="bfly" value="24"><span>BFLY butterflies<small>Not decided yet</small></span></label></th><td>$24</td></tr>
-              <tr><th scope="row"><label><input type="checkbox" checked data-cost="maze" value="11"><span>BFLY mirror maze<small>Added on to the butterflies</small></span></label></th><td>$11</td></tr>
-              <tr><th scope="row"><label><input type="checkbox" checked data-cost="cable" value="24"><span>Falls cable car</span></label></th><td>$24</td></tr>
               <tr><th scope="row"><div>Falls park entry</div></th><td>$17</td></tr>
               <tr><th scope="row"><div>Funicular, up and down</div></th><td>$20</td></tr>
+              <tr data-row="fri"><th scope="row"><a href="#fri-pick"><span><b data-name>Fine arts museum</b><small>Friday after lunch. <u>Change</u></small></span></a></th><td data-price>$35</td></tr>
+              <tr data-row="sat"><th scope="row"><a href="#sat-pick"><span><b data-name>Butterflies</b><small>Saturday after lunch. <u>Change</u></small></span></a></th><td data-price>$24</td></tr>
+              <tr data-row="eve"><th scope="row"><a href="#sat-pick"><span><b data-name>AURA light show</b><small>Saturday after dinner. <u>Change</u></small></span></a></th><td data-price>$64</td></tr>
+              <tr data-way="bfly"><th scope="row"><label><input type="checkbox" checked data-cost="maze" value="11"><span>BFLY mirror maze<small>Added on to the butterflies</small></span></label></th><td>$11</td></tr>
+              <tr><th scope="row"><label><input type="checkbox" checked data-cost="cable" value="24"><span>Falls cable car</span></label></th><td>$24</td></tr>
+              <tr><th scope="row"><label><input type="checkbox" checked data-cost="ferry" value="10"><span>Ferry on Friday<small>One way, with the car</small></span></label></th><td>$10</td></tr>
             </tbody>
           </table>
           <p class="fine">Prices are for two people. Canadian prices use US$1 = CA$1.43 (Bank of Canada, December 24) and include sales tax where it applies.</p>
@@ -561,7 +577,7 @@ dialog::backdrop{background:#0e1b33cc}
   <div class="part night">
     <!-- The night can go two ways. data-way="show" or "skip" marks what belongs to only one of them. -->
     <div class="wrap ways">
-      <fieldset class="presets" data-ways>
+      <fieldset class="presets" data-pick="thu">
         <legend>Two ways the night can go</legend>
         <button type="button" value="show" aria-pressed="true">Fireworks at 7<span>Hotel about 1:20&nbsp;am</span></button>
         <button type="button" value="skip" aria-pressed="false">Straight to Québec<span>Hotel about 12:30&nbsp;am</span></button>
@@ -619,7 +635,7 @@ dialog::backdrop{background:#0e1b33cc}
             <li><b>There by 6:35?</b> Take the exit. The fireworks are 11 miles up Route 49, about 20 minutes.</li>
             <li><b>Later than that, or tired?</b> Stay on <span class="nb">I-93</span>. You’d miss the start, and Québec City has its own fireworks at midnight.</li>
           </ol>
-          <fieldset class="presets" data-ways>
+          <fieldset class="presets" data-pick="thu">
             <legend>Tap what you’re doing</legend>
             <button type="button" value="show" aria-pressed="true">Fireworks at 7<span>Hotel about 1:20&nbsp;am</span></button>
             <button type="button" value="skip" aria-pressed="false">Straight to Québec<span>Hotel about 12:30&nbsp;am</span></button>
@@ -629,15 +645,15 @@ dialog::backdrop{background:#0e1b33cc}
       </li>
 
       <li class="leg" data-way="show" data-t="18:35-18:55 car"><svg class="i"><use href="#car"/></svg><p><b>About 20 min</b> up Route 49 East<small>Stay on Route 49 both ways. GPS may suggest Tripoli Road or Sandwich Notch Road, and the resort says both are closed in winter.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Town+Square+at+Waterville+Valley%2C+33+Village+Rd%2C+Waterville+Valley%2C+NH+03215&amp;travelmode=driving">Directions</a></li>
-      <li class="stop" id="thu-fireworks" data-way="show" data-t="18:55-19:30 out">
-        <div class="hd"><time datetime="19:00">7:00 pm</time><h3>Waterville Valley fireworks</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Outside</li><li><svg class="i"><use href="#clock"/></svg>About 30 min</li><li>Free</li></ul></div>
+      <li class="stop" id="thu-fireworks" data-way="show" data-t="18:58-19:20 out">
+        <div class="hd"><time datetime="19:00">7:00 pm</time><h3>Waterville Valley fireworks</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>About 20 min outside</li><li>Free</li></ul></div>
         <div class="pix"><figure><div class="gv" data-google="waterville"><a href="https://www.google.com/maps/search/?api=1&amp;query=Town+Square+at+Waterville+Valley">See Town Square on Google</a></div><figcaption>Town Square on a winter evening, live from Google</figcaption></figure></div>
         <div class="bd">
           <p>Town Square, 33 Village Road. The resort says it’s the best place to watch, and that the show starts at 7 sharp over Corcoran Pond, right beside the square.</p>
           <ol class="do">
-            <li>Park in the lots along Village Road. Coats, hats and gloves on before you get out.</li>
-            <li>Afterward, take photos by the lit trees. The Christmas market there is listed 4 to 8 pm.</li>
-            <li>Ask for a restroom. The next stop is about an hour away.</li>
+            <li>Park in the lots along Village Road and stay in the warm car until just before 7. Coats, hats and gloves on before you get out.</li>
+            <li>Too cold or tired? Stay put. You may catch the higher bursts from the lot, though the resort only recommends the square.</li>
+            <li>On the way back, take one photo by the lit trees and the Christmas market, and ask for a restroom. The next stop is about an hour away.</li>
             <li>Back in the car by 7:30, even if there’s more to see. It keeps the rest of the night on time.</li>
           </ol>
         </div>
@@ -689,13 +705,13 @@ dialog::backdrop{background:#0e1b33cc}
       <li class="leg" data-way="show" data-t="24:10-25:20 car"><svg class="i"><use href="#car"/></svg><p><b>About 1 hr 10 min</b> to the hotel<small>Stay on <span class="nb">A-20</span> East past the bridges to the Lévis Centre-Ville exit. No bridge to cross tonight.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
 
       <li class="leg" data-way="skip" data-t="22:00-23:50 car" hidden><svg class="i"><use href="#car"/></svg><p><b>1 hr 50 min to 2 hr 20 min</b> to the Lévis lookout<small>A-55 North, then <span class="nb">A-20</span> East past the bridges. No bridge to cross tonight.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Terrasse+du+Chevalier-de-L%C3%A9vis%2C+5+Rue+William-Tremblay%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
-      <li class="stop" id="thu-lookout" data-way="skip" data-t="23:50-24:15 out" hidden>
-        <div class="hd"><time datetime="2027-01-01T00:00">Midnight</time><h3>Québec City’s fireworks from Lévis<span class="opt">Maybe</span></h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Outside</li><li><svg class="i"><use href="#clock"/></svg>25 min</li><li>Free</li></ul></div>
+      <li class="stop" id="thu-lookout" data-way="skip" data-t="23:50-23:58 car,23:58-24:08 out" hidden>
+        <div class="hd"><time datetime="2027-01-01T00:00">Midnight</time><h3>Québec City’s fireworks from Lévis<span class="opt">Maybe</span></h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>About 10 min outside</li><li>Free</li></ul></div>
         <div class="pix"><figure><img src="photos/new-year.webp" width="1100" height="1100" alt="Gold, red and green fireworks bursting over bare trees and a crowd with raised hands" loading="lazy" style="aspect-ratio:1"><figcaption>Québec City’s New Year fireworks from inside the party, January 1, 2014</figcaption></figure></div>
         <div class="bd">
           <p>Terrasse du Chevalier-de-Lévis, 5 Rue William-Tremblay. It faces the Château across the river, about 8 minutes from your hotel. The city’s show is listed for midnight.</p>
           <ol class="do">
-            <li>At best you’re here about 11:50. Google’s slower estimate is 12:20.</li>
+            <li>At best you’re here about 11:50. Google’s slower estimate is 12:20. Wait in the warm car and step out just before midnight.</li>
             <li>This isn’t an official viewing spot. You should see the higher bursts over the skyline, but it isn’t guaranteed.</li>
             <li>Toast here with the non-alcoholic cider.</li>
             <li>Past midnight already? Go straight to the hotel.</li>
@@ -727,45 +743,41 @@ dialog::backdrop{background:#0e1b33cc}
     <div class="wrap">
       <p class="date">Friday, January 1</p>
       <h2 id="h-fri">Old Québec at sunset</h2>
-      <p class="lede">You drive in, park once and walk the rest. After every stretch outside there’s somewhere warm.</p>
+      <p class="lede">Mostly indoors. You step out for three short photo stops, and there’s a warm door right after each one.</p>
     </div>
     <img class="lt" src="photos/chateau.webp" width="1200" height="800" alt="Château Frontenac above a snow-covered boardwalk with iron railings and lamp posts">
     <img class="dk" src="photos/chateau-night.webp" width="1500" height="1000" alt="Château Frontenac lit gold against a violet winter dusk" loading="lazy" style="object-position:58% 0">
   </header>
 
   <div class="part day">
+    <!-- Two ways to spend the early afternoon. data-way names the choice an item belongs to. -->
+    <div class="wrap ways" id="fri-pick">
+      <fieldset class="presets" data-pick="fri">
+        <legend>After lunch, pick one</legend>
+        <button type="button" value="museum" data-price="35" aria-pressed="true">Fine arts museum<span>CA$50 for two. One of the few open on January 1</span></button>
+        <button type="button" value="rest" data-price="0" aria-pressed="false">Rest at the hotel<span>Free. Nap or swim, then the 2:00 ferry</span></button>
+      </fieldset>
+      <p class="fine">The plan below follows your choice, and you can change it that morning. The photo stops and dinner stay the same.</p>
+    </div>
     <div class="wrap light" data-light></div>
     <ol class="wrap">
       <li class="stop" id="fri-breakfast" data-t="9:00-9:30 in">
-        <div class="hd"><time datetime="09:00">9:00 am</time><h3>Sleep in, then breakfast</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>At the hotel</li><li><svg class="i"><use href="#clock"/></svg>30 min</li></ul></div>
+        <div class="hd"><time datetime="09:00">9:00&nbsp;am</time><h3>Sleep in, then breakfast</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>At the hotel</li><li><svg class="i"><use href="#clock"/></svg>30 min</li></ul></div>
         <div class="bd">
           <p>Free and hot. Listed 6 to 9:30 on weekdays, but January 1 is a holiday, so check at the desk.</p>
           <ol class="do"><li>Dress in layers, with boots.</li><li>Put crackers and water in her bag.</li></ol>
         </div>
       </li>
-      <li class="stop" id="fri-morning" data-t="9:30-11:45 in">
-        <div class="hd"><time datetime="09:30">9:30 am</time><h3>Slow morning</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>At the hotel</li><li><svg class="i"><use href="#clock"/></svg>About 2 hours</li></ul></div>
-        <div class="bd"><p>You got in late, so rest or nap. The heated pool is listed open 7 am to 10 pm every day.</p></div>
+      <li class="stop" id="fri-morning" data-t="9:30-11:15 in">
+        <div class="hd"><time datetime="09:30">9:30&nbsp;am</time><h3>Slow morning</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>At the hotel</li><li><svg class="i"><use href="#clock"/></svg>1 hr 45 min</li></ul></div>
+        <div class="bd"><p>You got in late, so go back to bed or use the heated pool. It’s listed open 7&nbsp;am to 10&nbsp;pm every day.</p></div>
       </li>
-      <li class="stop" id="fri-ferry">
-        <div class="hd"><time datetime="10:00">From 10:00 am</time><h3>Ride the ferry<span class="opt">Optional</span></h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Windy on deck</li><li><svg class="i"><use href="#clock"/></svg>About 12 min each way</li></ul></div>
-        <div class="pix"><figure><img src="photos/ferry.webp" width="1400" height="933" alt="Blue and white ferry pushing through river ice in front of a snowy shore" loading="lazy"><figcaption>The Lévis ferry in February 2025</figcaption></figure></div>
+      <li class="stop" id="fri-tims" data-t="11:15-11:55 in">
+        <div class="hd"><time datetime="11:15">11:15&nbsp;am</time><h3>Tim Hortons</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm inside</li><li><svg class="i"><use href="#clock"/></svg>40 min</li><li>About CA$25 for two</li></ul></div>
+        <div class="pix"><figure><div class="gv" data-google="tims"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tim+Hortons+5865+Rue+des+Arpents+L%C3%A9vis">See it on Google</a></div><figcaption>The Tim Hortons on your hotel’s street, live from Google</figcaption></figure></div>
         <div class="bd">
-          <p>The best view of the Château from the water. Skip it if you’d rather stay in bed.</p>
-          <ol class="do">
-            <li>From Lévis on January 1: 10:00, 10:30, 11:00, 11:45 and noon.</li>
-            <li>CA$10.20 for the car and driver, CA$4.25 for a passenger.</li>
-            <li>Ice or weather can stop it, so check that morning.</li>
-          </ol>
-          <p class="btns"><a class="btn" href="https://www.traversiers.com/en/our-ferries/quebec-city-levis-ferry/schedule">Timetable</a></p>
-        </div>
-      </li>
-      <li class="leg" data-t="11:45-12:10 car"><svg class="i"><use href="#car"/></svg><p><b>About 25 min</b> to Tim Hortons<small>589 Boulevard Wilfrid-Hamel</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tim+Hortons%2C+589+Boulevard+Wilfrid-Hamel%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
-      <li class="stop" id="fri-tims" data-t="12:15-13:00 in">
-        <div class="hd"><time datetime="12:15">12:15 pm</time><h3>Tim Hortons</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm inside</li><li><svg class="i"><use href="#clock"/></svg>45 min</li><li>About CA$25 for two</li></ul></div>
-        <div class="pix"><figure><div class="gv" data-google="tims"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tim+Hortons+589+Boulevard+Wilfrid-Hamel+Qu%C3%A9bec">See it on Google</a></div><figcaption>The Tim Hortons you’re going to, live from Google</figcaption></figure></div>
-        <div class="bd">
-          <a class="call" href="tel:+14185241759" data-task="c-jan1"><svg class="i"><use href="#phone"/></svg><b><span class="n">Call first</span><span class="y">Called</span></b><span>Are they open January 1? <u>418-524-1759</u></span></a>
+          <p>5865 Rue des Arpents, about a minute’s drive from the hotel. No need to go into the city for it.</p>
+          <a class="call" href="tel:+14188374774" data-task="c-fri"><svg class="i"><use href="#phone"/></svg><b><span class="n">Call first</span><span class="y">Called</span></b><span>Are they open January 1? <u>418-837-4774</u></span></a>
           <div class="order">
             <h4>What to order</h4>
             <dl>
@@ -776,89 +788,107 @@ dialog::backdrop{background:#0e1b33cc}
             <p class="no"><b>Skip</b> anything with maple bacon.</p>
             <p class="btns"><button class="btn" type="button" data-card><svg class="i"><use href="#talk"/></svg>French card</button><a class="btn" href="https://www.timhortons.ca/menu">Menu</a></p>
           </div>
-          <p style="margin-top:16px"><b>Closed?</b> Le Café du Monde, 84 Rue Dalhousie, is on the tourism office’s January 1 list and close to where you park. It costs more. <a href="tel:+14186924455">418-692-4455</a></p>
+          <p style="margin-top:16px"><b>Closed?</b> Le Café du Monde, 84 Rue Dalhousie, is on the tourism office’s January 1 list and close to where the ferry lands. It costs more. <a href="tel:+14186924455">418-692-4455</a></p>
         </div>
       </li>
-      <li class="leg" data-t="13:00-13:15 car"><svg class="i"><use href="#car"/></svg><p><b>About 10 min</b> to the Place des Canotiers garage<small>40 Rue Dalhousie, open 24 hours. You won’t move the car again until after dinner.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Stationnement+Place+des+Canotiers%2C+40+Rue+Dalhousie%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="fri-rest" data-way="rest" data-t="12:00-13:30 in" hidden>
+        <div class="hd"><time datetime="12:00">Noon</time><h3>Nap or swim</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>At the hotel</li><li><svg class="i"><use href="#clock"/></svg>1 hr 30 min</li></ul></div>
+        <div class="bd"><p>Back to your room, or down to the pool. Dress for photos before you leave, because you won’t be back until after dinner.</p><p class="fine"><a href="#fri-pick">Rather see the museum?</a></p></div>
+      </li>
+      <li class="leg" data-t="12:00-12:15 car" data-t-rest="13:32-13:48 car"><svg class="i"><use href="#car"/></svg><p><b>8 to 18 min</b> to the Lévis ferry<small>Be in line about 10 minutes before the boat.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=L%C3%A9vis+Ferry+Terminal%2C+Rue+Saint-Laurent%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="fri-ferry" data-t="12:20-12:45 in" data-t-rest="13:50-14:15 in">
+        <div class="hd"><time datetime="12:30" data-way="museum">12:30&nbsp;pm</time><time datetime="14:00" data-way="rest" hidden>2:00&nbsp;pm</time><h3>Ferry across<span class="opt">Optional</span></h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Indoor lounge</li><li><svg class="i"><use href="#clock"/></svg>12 min</li><li>CA$14.45 with the car</li></ul></div>
+        <div class="pix"><div class="row" tabindex="0" role="group" aria-label="Photos of the ferry">
+          <figure><div class="gv" data-google="boat"><a href="https://www.google.com/maps/search/?api=1&amp;query=Traverse+Qu%C3%A9bec-L%C3%A9vis">See the ferry on Google</a></div><figcaption>The Château from the ferry in summer, live from Google</figcaption></figure>
+          <figure><img src="photos/ferry.webp" width="1400" height="933" alt="Blue and white ferry pushing through river ice in front of a snowy shore" loading="lazy"><figcaption>The same ferry in February 2025</figcaption></figure>
+        </div></div>
+        <div class="bd">
+          <p>The best view of the Château from the water, without standing on a windy deck. It also lands right where you park.</p>
+          <ol class="do">
+            <li>The lounge is one deck up from the cars, by stairs. There’s no elevator. Rather not climb? Ask the crew if you can stay in the car.</li>
+            <li>Boats leave every half hour that afternoon, so missing one is fine.</li>
+            <li>Ice or weather can stop them, so check that morning.</li>
+          </ol>
+          <p class="tip" style="margin-top:14px"><b>Rather drive?</b> <span data-way="museum">Google’s usual range over the bridge is 26 to 50 min to the museum.</span><span data-way="rest" hidden>Google’s usual range over the bridge is 28 to 50 min to the parking lot.</span></p>
+          <p class="fine">CA$10.20 for the car and driver, CA$4.25 for a passenger.</p>
+          <p class="btns"><a class="btn" href="https://www.traversiers.com/en/our-ferries/quebec-city-levis-ferry/schedule">Timetable</a></p>
+        </div>
+      </li>
+      <li class="leg" data-way="museum" data-t="12:45-13:00 car"><svg class="i"><use href="#car"/></svg><p><b>9 to 16 min</b> to the museum<small>The parking lot is off Avenue Wolfe-Montcalm.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenue+Wolfe-Montcalm%2C+Qu%C3%A9bec%2C+QC&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="fri-museum" data-way="museum" data-t="13:00-14:10 in">
+        <div class="hd"><time datetime="13:00">1:00&nbsp;pm</time><h3>Fine arts museum</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm inside</li><li><svg class="i"><use href="#clock"/></svg>About 1 hour</li><li>CA$50 for two</li></ul></div>
+        <div class="pix"><figure><img src="photos/inuit.webp" width="1400" height="933" alt="Polished dark stone bear beside a carved whale-bone face in a white museum gallery" loading="lazy"><figcaption>Inuit carvings at the museum, in 2017</figcaption></figure></div>
+        <div class="bd">
+          <p>The Musée national des beaux-arts du Québec, or MNBAQ. It’s listed 1 to 5&nbsp;pm on January 1, when most museums are closed.</p>
+          <ol class="do">
+            <li>Park in the museum’s lot and use the Espace Riopelle doors beside it. It’s the newest building.</li>
+            <li>Leave your coats in the free cloakroom. The museum also lends wheelchairs for free, so ask at the desk.</li>
+            <li>See Riopelle’s giant paintings, then sit down at Café Rosa in the same building.</li>
+            <li>Feeling good? Lifelike sculptures and Inuit carvings are in the other buildings, joined by indoor tunnels.</li>
+          </ol>
+          <p class="fine">Per person with tax: CA$25 online or CA$30 at the door for ages 31 to 64, CA$18 or CA$23 for 18 to 30. No refunds, so buy once you’ve decided. Parking is CA$6 for the first hour, then CA$3 an hour.</p>
+          <p class="btns"><a class="btn main" href="https://www.mnbaq.org/en/plan-your-visit/practical-information">Hours and tickets</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e+national+des+beaux-arts+du+Qu%C3%A9bec">Photos on Google</a></p>
+          <p class="fine"><a href="#fri-pick">Rather rest?</a></p>
+        </div>
+      </li>
+      <li class="leg" data-way="museum" data-t="14:10-14:30 car"><svg class="i"><use href="#car"/></svg><p><b>9 to 20 min</b> down to the Lower Town<small>Quai Chouinard lot, beside the ferry</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+Dalhousie+%26+Rue+du+March%C3%A9-Champlain%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
+      <li class="leg" data-way="rest" data-t="14:15-14:20 car" hidden><svg class="i"><use href="#car"/></svg><p><b>About a minute</b> from the boat to the parking lot<small>Quai Chouinard lot, beside the ferry</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+Dalhousie+%26+Rue+du+March%C3%A9-Champlain%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
       <li class="walk" id="fri-walk">
         <div>
           <h3>Your walk</h3>
-          <p style="margin-top:12px">About 1.5 miles in all, spread over five hours. Take the funicular both ways and there are no stairs.</p>
-          <p style="margin-top:10px">The garage is covered and easy to find: look for the green P sign. The Quai Chouinard lot (P on the map) should be free on January 1 if there’s room.</p>
-          <p class="btns"><button class="btn" type="button" data-look="garage"><svg class="i"><use href="#around"/></svg>See the garage sign</button></p>
+          <p style="margin-top:12px">About 0.6 mile in all, in two short pieces with the Château’s warm lobby in the middle. The funicular does the climb both ways.</p>
+          <p style="margin-top:10px"><b>Park at Quai Chouinard,</b> where Rue Dalhousie meets Rue du Marché-Champlain (P on the map). It’s a city lot that opens for the winter on January 1, and city parking is free that day. Read the sign before you leave the car.</p>
+          <p style="margin-top:10px"><b>Full, or still blocked off?</b> The Place Champlain garage is next door at 21 Rue du Marché-Champlain. It’s paid.</p>
         </div>
         <figure class="map">
-          <img class="lt" src="photos/old-quebec-map.svg" width="620" height="635" alt="Map of Old Québec with the walking route from the garage to Place Royale, Petit-Champlain, the funicular, Dufferin Terrace, Rue du Trésor and La Bûche"><img class="dk" src="photos/old-quebec-map-dark.svg" loading="lazy" width="620" height="635" alt="Map of Old Québec with the walking route from the garage to Place Royale, Petit-Champlain, the funicular, Dufferin Terrace, Rue du Trésor and La Bûche">
+          <img class="lt" src="photos/old-quebec-map.svg" width="620" height="635" alt="Map of Old Québec with a short walk from the parking lot to Place Royale and the funicular, up to Dufferin Terrace and the Château, and back down. La Bûche is marked separately because you drive there."><img class="dk" src="photos/old-quebec-map-dark.svg" loading="lazy" width="620" height="635" alt="Map of Old Québec with a short walk from the parking lot to Place Royale and the funicular, up to Dufferin Terrace and the Château, and back down. La Bûche is marked separately because you drive there.">
           <svg viewBox="0 0 620 635" aria-hidden="true">
             <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <g style="stroke:var(--case)" stroke-width="11"><path d="M551 75l-17 4l15 65l-103 29l12 51l-13 3l8 36l-17 5l-2 26l24-6l7 23l12 12l-8 8l-3 37l-49 7l-2 3l7 178"/><path d="M360 379l-2-9l-13 2l8 10l4 128M353 415l-39-26l-28 12l-3 6l-31 11l-26 13l-3-7l-5 5l-2-6v-59v59l2 6l-61 33l1 5l-57 28l-26 20"/></g>
-              <g style="stroke:var(--route)" stroke-width="5.500"><path d="M551 75l-17 4l15 65l-103 29l12 51l-13 3l8 36l-17 5l-2 26l24-6l7 23l12 12l-8 8l-3 37l-49 7l-2 3l7 178"/><path d="M360 379l-2-9l-13 2l8 10l4 128M353 415l-39-26l-28 12l-3 6l-31 11l-26 13l-3-7l-5 5l-2-6v-59v59l2 6l-61 33l1 5l-57 28l-26 20"/></g>
+              <g style="stroke:var(--case)" stroke-width="11"><path d="M516 412l-40 9l-5-1l-4-34l-1-18l3-37l8-8l-12-12l-7-23l-24 6l24-6l11 40l-3 40l-49 7l-2 5l2 72"/><path d="M360 379l-3 14l-31 11"/></g>
+              <g style="stroke:var(--route)" stroke-width="5.5"><path d="M516 412l-40 9l-5-1l-4-34l-1-18l3-37l8-8l-12-12l-7-23l-24 6l24-6l11 40l-3 40l-49 7l-2 5l2 72"/><path d="M360 379l-3 14l-31 11"/></g>
               <path style="stroke:var(--case)" stroke-width="13" d="M414 381H358"/><path style="stroke:var(--lift)" stroke-width="7" d="M414 381H358"/>
             </g>
-            <text class="area" x="126" y="292">Upper Town</text><text class="area" x="505" y="270">Lower Town</text><text class="area" x="558" y="470" style="stroke:var(--river)">River</text>
+            <text class="area" x="126" y="292">Upper Town</text><text class="area" x="505" y="250">Lower Town</text><text class="area" x="558" y="540" style="stroke:var(--river)">River</text>
             <text x="222" y="492" style="fill:#fff;stroke:var(--park)">Château</text>
-            <g style="fill:var(--mark)" stroke="#fff" stroke-width="2.500">
-              <circle cx="556" cy="75" r="16"/><circle cx="450" cy="293" r="16"/><circle cx="420" cy="562" r="16"/><circle cx="386" cy="381" r="16" fill="#b56a08"/><circle cx="357" cy="502" r="16"/><circle cx="216" cy="372" r="16"/><circle cx="74" cy="520" r="16"/>
-              <circle cx="505" cy="408" r="14" fill="#2f6fa8"/>
+            <g style="fill:var(--mark)" stroke="#fff" stroke-width="2.5">
+              <circle cx="456" cy="300" r="16"/><circle cx="386" cy="381" r="16" fill="#b56a08"/><circle cx="352" cy="350" r="16"/><circle cx="306" cy="424" r="16"/><circle cx="419" cy="458" r="16"/><circle cx="74" cy="520" r="16" fill="#8a4a78"/>
+              <circle cx="522" cy="408" r="14" fill="#2f6fa8"/>
             </g>
-            <g class="pin"><text x="556" y="82">1</text><text x="450" y="300">2</text><text x="420" y="569">3</text><text x="386" y="388">4</text><text x="357" y="509">5</text><text x="216" y="379">6</text><text x="74" y="527">7</text><text x="505" y="415" style="font-size:18px">P</text></g>
+            <g class="pin"><text x="456" y="307">1</text><text x="386" y="388">2</text><text x="352" y="357">3</text><text x="306" y="431">4</text><text x="419" y="465">5</text><text x="74" y="527">6</text><text x="522" y="415" style="font-size:18px">P</text></g>
           </svg>
           <figcaption class="fine" style="margin:9px var(--gut) 0">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</figcaption>
         </figure>
         <ol class="stopsat">
-          <li><a href="#fri-walk"><b>1</b>Garage</a></li>
-          <li><a href="#fri-royale"><b>2</b>Mural and Place Royale</a></li>
-          <li><a href="#fri-champlain"><b>3</b>Maple taffy</a></li>
-          <li><a href="#fri-funicular"><b>4</b>Funicular</a></li>
-          <li><a href="#fri-terrace"><b>5</b>Dufferin Terrace</a></li>
-          <li><a href="#fri-lights"><b>6</b>Rue du Trésor</a></li>
-          <li><a href="#fri-labuche"><b>7</b>La Bûche</a></li>
+          <li><a href="#fri-royale"><b>1</b>Place Royale and mural</a></li>
+          <li><a href="#fri-funicular"><b>2</b>Funicular</a></li>
+          <li><a href="#fri-terrace"><b>3</b>Dufferin Terrace</a></li>
+          <li><a href="#fri-chateau"><b>4</b>Inside the Château</a></li>
+          <li><a href="#fri-street"><b>5</b>The lit street</a></li>
+          <li><a href="#fri-labuche"><b style="background:#8a4a78">6</b>La Bûche, by car</a></li>
         </ol>
       </li>
-      <li class="stop" id="fri-royale" data-t="13:25-13:50 out">
-        <div class="hd"><time datetime="13:25">1:25 pm</time><h3>Place Royale</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Outside</li><li><svg class="i"><use href="#clock"/></svg>25 min</li></ul></div>
+      <li class="stop" id="fri-royale" data-t="14:38-14:53 out">
+        <div class="hd"><time datetime="14:40">2:40&nbsp;pm</time><h3>Place Royale</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>15 min outside</li><li><svg class="i"><use href="#walkto"/></svg>3 min from the car</li></ul></div>
         <div class="pix"><div class="row" tabindex="0" role="group" aria-label="Photos of Place Royale">
           <figure><img src="photos/place-royale.webp" width="1400" height="934" alt="Stone houses with red, grey and copper roofs around a snowy square under a bright blue sky" loading="lazy"><figcaption>Place Royale under March snow</figcaption></figure>
           <figure><div class="shot"><img src="photos/mural.webp" width="711" height="750" alt="Five-story painted mural of an old Québec street with stairs, windows and an archway" loading="lazy"><button class="lookin" type="button" data-look="mural"><svg class="i"><use href="#around"/></svg>Look around</button></div><figcaption>The Fresque des Québécois, in May</figcaption></figure>
         </div></div>
         <div class="bd">
-          <p>About 5 minutes on foot from the garage.</p>
           <ol class="do">
-            <li>Find the big painted mural on Rue Notre-Dame. Stand her at the bottom so she looks part of it.</li>
-            <li>Walk into the square and photograph the old stone church.</li>
+            <li>The square first: the Christmas tree, the stone houses and the old church.</li>
+            <li>Then the big painted mural, just around the corner on Rue Notre-Dame. Stand her at the bottom so she looks part of it.</li>
           </ol>
-          <p class="tip" style="margin-top:14px">Free choirs are listed here and in Petit-Champlain on January 1, starting at noon. No end time is given, so you may still catch them.</p>
+          <p class="tip" style="margin-top:14px"><b>Need to warm up?</b> Café La Maison Smith is on the square, with window seats. It’s listed 7&nbsp;am to 6&nbsp;pm on Fridays, but January 1 isn’t confirmed. <a href="tel:+15817426777">581-742-6777</a></p>
+          <p style="margin-top:12px">Free choirs are listed here from noon on January 1. No end time is given.</p>
+          <p class="btns"><button class="btn" type="button" data-look="smith"><svg class="i"><use href="#around"/></svg>Inside the café</button></p>
         </div>
       </li>
-      <li class="stop" id="fri-champlain" data-t="13:50-14:25 out">
-        <div class="hd"><time datetime="13:50">1:50 pm</time><h3>Petit-Champlain and maple taffy</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Mostly outside</li><li><svg class="i"><use href="#clock"/></svg>35 min</li></ul></div>
-        <div class="pix"><div class="row" tabindex="0" role="group" aria-label="Photos of Petit-Champlain">
-          <figure><div class="shot"><img src="photos/petit-champlain.webp" width="1400" height="933" alt="Narrow snowy street of old stone buildings seen from the top of a staircase" loading="lazy"><button class="lookin" type="button" data-look="lane"><svg class="i"><use href="#around"/></svg>Look around</button></div><figcaption>Rue du Petit-Champlain after a snowfall</figcaption></figure>
-          <figure><img src="photos/taffy.webp" width="1400" height="933" alt="Stripes of golden maple syrup on a long table of packed snow, with people rolling it onto sticks" loading="lazy"><figcaption>Maple taffy on snow, at a sugar shack</figcaption></figure>
-        </div></div>
-        <div class="bd">
-          <p>La Petite Cabane à Sucre, 94 Rue du Petit-Champlain.</p>
-          <ol class="do">
-            <li>Stroll the lane slowly. Packed snow can be slick, so hold on to each other.</li>
-            <li>Share maple taffy rolled on snow, about CA$3 to 5 each.</li>
-            <li>Buying syrup to take home? Declare it at the border.</li>
-          </ol>
-          <a class="call" href="tel:+14186925875" data-task="c-jan1"><svg class="i"><use href="#phone"/></svg><b><span class="n">Call first</span><span class="y">Called</span></b><span>Is the taffy shop open January 1? <u>418-692-5875</u></span></a>
-        </div>
-      </li>
-      <li class="stop" id="fri-cafe" data-t="14:30-14:55 in">
-        <div class="hd"><time datetime="14:30">2:30 pm</time><h3>Sit down somewhere warm</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm stop</li><li><svg class="i"><use href="#clock"/></svg>25 min</li></ul></div>
-        <div class="bd">
-          <p>Any café on the lane. Hot chocolate, restroom, and 20 minutes off her feet.</p>
-          <p><b>All closed?</b> Ride up now and try Café Buade, 31 Rue De Buade, beside the Château. The tourism office lists it as open January 1. <a href="tel:+18552823332">1-855-282-3332</a></p>
-        </div>
-      </li>
-      <li class="stop" id="fri-funicular" data-t="14:55-15:05 in">
-        <div class="hd"><time datetime="14:55">2:55 pm</time><h3>Funicular up</h3><ul class="facts"><li><svg class="i"><use href="#clock"/></svg>10 min</li><li>CA$7 each, cash only</li></ul></div>
+      <li class="stop" id="fri-funicular" data-t="14:53-15:05 in">
+        <div class="hd"><time datetime="14:55">2:55&nbsp;pm</time><h3>Funicular up</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Enclosed</li><li><svg class="i"><use href="#clock"/></svg>10 min</li><li>CA$7 each, cash only</li></ul></div>
         <div class="pix"><figure><img src="photos/funicular.webp" width="1400" height="933" alt="Snowy shopping street with hanging signs, leading to the funicular climbing the cliff" loading="lazy"><figcaption>The funicular and its lower station in winter</figcaption></figure></div>
         <div class="bd">
-          <p>16 Rue du Petit-Champlain. Listed 9 am to 9 pm, with a cash machine at both stations. Stand by the window facing the river and film the climb.</p>
-          <a class="call" href="tel:+14186921132" data-task="c-jan1"><svg class="i"><use href="#phone"/></svg><b><span class="n">Call first</span><span class="y">Called</span></b><span>Is it running January 1, and until when? <u>418-692-1132</u></span></a>
+          <p>16 Rue du Petit-Champlain, about 3 minutes from the mural. Listed 9&nbsp;am to 9&nbsp;pm, with a cash machine at both stations. Stand by the window facing the river and film the climb.</p>
+          <a class="call" href="tel:+14186921132" data-task="c-fri"><svg class="i"><use href="#phone"/></svg><b><span class="n">Call first</span><span class="y">Called</span></b><span>Is it running January 1, and until when? <u>418-692-1132</u></span></a>
         </div>
       </li>
     </ol>
@@ -866,42 +896,68 @@ dialog::backdrop{background:#0e1b33cc}
 
   <div class="part gold">
     <ol class="wrap">
-      <li class="stop" id="fri-terrace" data-t="15:05-16:05 out">
-        <div class="hd"><time datetime="15:05">3:05 pm</time><h3>Golden hour on Dufferin Terrace</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Outside, with breaks</li><li><svg class="i"><use href="#clock"/></svg>Up to 1 hour</li></ul></div>
+      <li class="stop" id="fri-terrace" data-t="15:05-15:20 out">
+        <div class="hd"><time datetime="15:05">3:05&nbsp;pm</time><h3>Golden hour on Dufferin Terrace</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>15 min outside</li><li><svg class="i"><use href="#walkto"/></svg>1 min from the funicular</li></ul></div>
         <div class="pix"><figure><div class="shot"><img src="photos/terrace.webp" width="1600" height="1061" alt="Families walking past a lamplit green and white bandstand on the snowy boardwalk at dusk, with mountains behind" loading="lazy"><button class="lookin" type="button" data-look="air"><svg class="i"><use href="#around"/></svg>See it from the air</button></div><figcaption>Dufferin Terrace at dusk, December 29, 2018</figcaption></figure></div>
         <div class="bd">
-          <p>This is the photo stop of the day. The light turns gold about 3:15 and the sun sets about 4:07.</p>
+          <p>This is the photo stop of the day. The funicular opens right onto the terrace, and the light turns gold about 3:15. Take these three, then go straight inside.</p>
           <ol class="do">
-            <li>At the funicular exit, with the river behind her.</li>
-            <li>Walk toward the Champlain monument, turn, and frame her with the Château.</li>
-            <li>Both of you at the railing above Lower Town.</li>
-            <li>Take turns: one takes photos while the other warms up in the Château lobby.</li>
+            <li>At the railing by the funicular, with the river behind her.</li>
+            <li>By the Champlain monument, a few steps away. Turn around and frame her with the Château.</li>
+            <li>Both of you, above the roofs of the Lower Town.</li>
           </ol>
-          <p class="tip" style="margin-top:14px">The toboggan slide is listed open January 1. It’s fun to watch and photograph. Sit this one out.</p>
+        </div>
+      </li>
+      <li class="stop" id="fri-chateau" data-t="15:20-16:12 in">
+        <div class="hd"><time datetime="15:20">3:20&nbsp;pm</time><h3>Sunset from inside the Château</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Your long warm stop</li><li><svg class="i"><use href="#clock"/></svg>About 50 min</li></ul></div>
+        <div class="pix"><div class="row" tabindex="0" role="group" aria-label="Photos inside the Château">
+          <figure><div class="gv" data-google="lobby"><a href="https://www.google.com/maps/search/?api=1&amp;query=Fairmont+Le+Ch%C3%A2teau+Frontenac">See the lobby on Google</a></div><figcaption>The Château Frontenac lobby, live from Google</figcaption></figure>
+          <figure><img src="photos/lobby.webp" width="1200" height="800" alt="Gilded griffin on a carved wood mantel below gold column tops in the hotel lobby" loading="lazy"><figcaption>Gold and carved wood in the lobby</figcaption></figure>
+        </div></div>
+        <div class="bd">
+          <p>The door is steps from the terrace. Pick your seat:</p>
+          <ul class="plain">
+            <li><b>Bistro Le Sam.</b> Windows over the river, with food and drinks. It’s on the tourism office’s January 1 list, and usually opens at 11:30.</li>
+            <li><b>Starbucks,</b> on the terrace side of the hotel. The cheapest warm seat. Ask about its January 1 hours.</li>
+            <li><b>The lobby.</b> Free armchairs, and the best place for dressed-up photos.</li>
+          </ul>
+          <a class="call" href="tel:+14186923861" data-task="c-fri"><svg class="i"><use href="#phone"/></svg><b><span class="n">Ask for a window table</span><span class="y">Called</span></b><span>Bistro Le Sam, January 1 at 3:20. Any drinks without alcohol? <u>418-692-3861</u></span></a>
+          <p class="tip" style="margin-top:16px"><b>Worn out?</b> She can stay here in the warm while you ride down, get the car and pick her up at the front door. Allow about 25 minutes.</p>
         </div>
       </li>
     </ol>
   </div>
 
-  <div class="sunset"><svg aria-hidden="true"><use href="#dusk"/></svg><div class="wrap"><p>Sunset<small>About 4:07 pm. Good light lasts another half hour.</small></p></div></div>
+  <div class="sunset"><svg aria-hidden="true"><use href="#dusk"/></svg><div class="wrap"><p>Sunset<small>About 4:07&nbsp;pm. The terrace is right outside if you want one more photo.</small></p></div></div>
 
   <div class="part night">
     <ol class="wrap">
-      <li class="stop" id="fri-lobby" data-t="16:10-16:30 in">
-        <div class="hd"><time datetime="16:10">4:10 pm</time><h3>Warm up in the Château</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm stop</li><li><svg class="i"><use href="#clock"/></svg>20 min</li></ul></div>
-        <div class="pix"><figure><img src="photos/lobby.webp" width="1200" height="800" alt="Gilded griffin on a carved wood mantel below gold column tops in the hotel lobby" loading="lazy"><figcaption>Gold and carved wood in the Château Frontenac lobby</figcaption></figure></div>
-        <div class="bd"><p>The Château Frontenac lobby is steps from the terrace. Sit, thaw out, and take a few dressed-up photos with the woodwork.</p></div>
+      <li class="stop" id="fri-street" data-t="16:12-16:20 in,16:20-16:35 out">
+        <div class="hd"><time datetime="16:20">4:20&nbsp;pm</time><h3>Down to the lit street</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>15 min outside</li><li>CA$7 each</li></ul></div>
+        <div class="pix"><div class="row" tabindex="0" role="group" aria-label="Photos of Petit-Champlain">
+          <figure><img src="photos/champlain-night.webp" width="933" height="949" alt="Narrow stone street at night strung with white Christmas lights, seen from above" loading="lazy" style="object-position:50% 62%"><figcaption>Rue du Petit-Champlain lit for Christmas</figcaption></figure>
+          <figure><div class="shot"><img src="photos/petit-champlain.webp" width="1400" height="933" alt="Narrow snowy street of old stone buildings seen from the top of a staircase" loading="lazy"><button class="lookin" type="button" data-look="lane"><svg class="i"><use href="#around"/></svg>Look around</button></div><figcaption>The same street by day, after a snowfall</figcaption></figure>
+          <figure><img src="photos/taffy.webp" width="1400" height="933" alt="Stripes of golden maple syrup on a long table of packed snow, with people rolling it onto sticks" loading="lazy"><figcaption>Maple taffy on snow, at a sugar shack</figcaption></figure>
+        </div></div>
+        <div class="bd">
+          <p>Ride the funicular down and you step out onto Rue du Petit-Champlain just as the Christmas lights take over. Take your photos near the station, then it’s about 4 minutes back to the car.</p>
+          <ol class="do">
+            <li>Packed snow can be slick, so hold on to each other. Skip the Breakneck Steps.</li>
+            <li>Feeling good? The maple taffy shop, La Petite Cabane à Sucre, is about 3 minutes further down at number 94. January 1 isn’t confirmed. <a href="tel:+14186925875">418-692-5875</a></li>
+            <li>Not up for it? La Bûche makes the same taffy, and you can have it sitting down.</li>
+          </ol>
+        </div>
       </li>
-      <li class="stop" id="fri-lights" data-t="16:30-16:55 out">
-        <div class="hd"><time datetime="16:30">4:30 pm</time><h3>Upper Town lights<span class="opt">Optional</span></h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Outside</li><li><svg class="i"><use href="#clock"/></svg>25 min</li></ul></div>
-        <div class="pix"><figure><img src="photos/saint-louis.webp" width="1400" height="930" alt="Colorful old buildings with awnings, flags and hanging signs along a snowy street" loading="lazy"><figcaption>Rue Saint-Louis in February. La Bûche is on this street.</figcaption></figure></div>
-        <div class="bd"><p>Walk through Place d’Armes and the little art lane, Rue du Trésor, then along Rue Saint-Louis to dinner. If she’s cold, stay in the lobby and go straight there.</p></div>
-      </li>
+      <li class="leg" data-t="16:37-16:57 car"><svg class="i"><use href="#car"/></svg><p><b>13 to 22 min</b> to dinner, past the lights<small>Around the fountain at the lit Parliament, then through Saint-Louis Gate, all from the warm car.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=39+Rue+Saint-Louis%2C+Qu%C3%A9bec&amp;waypoints=Fontaine+de+Tourny%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
       <li class="stop" id="fri-labuche" data-t="17:00-18:15 in">
-        <div class="hd"><time datetime="17:00">5:00 pm</time><h3>Dinner at La Bûche</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm inside</li><li><svg class="i"><use href="#clock"/></svg>1 hr 15 min</li><li>About CA$80 for two</li></ul></div>
-        <div class="pix"><figure><div class="gv" data-google="labuche"><a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+La+Buche+49+Rue+Saint-Louis+Qu%C3%A9bec">See La Bûche on Google</a></div><figcaption>The dining room at La Bûche, live from Google</figcaption></figure></div>
+        <div class="hd"><time datetime="17:00">5:00&nbsp;pm</time><h3>Dinner at La Bûche</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm inside</li><li><svg class="i"><use href="#clock"/></svg>1 hr 15 min</li><li>About CA$80 for two</li></ul></div>
+        <div class="pix"><div class="row" tabindex="0" role="group" aria-label="Photos of La Bûche and its street">
+          <figure><div class="gv" data-google="labuche"><a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+La+Buche+49+Rue+Saint-Louis+Qu%C3%A9bec">See La Bûche on Google</a></div><figcaption>The dining room at La Bûche, live from Google</figcaption></figure>
+          <figure><img src="photos/saint-louis.webp" width="1400" height="930" alt="Colorful old buildings with awnings, flags and hanging signs along a snowy street" loading="lazy"><figcaption>Rue Saint-Louis in February. La Bûche is on this street.</figcaption></figure>
+        </div></div>
         <div class="bd">
           <p>A sugar-shack restaurant at 49 Rue Saint-Louis. The dinner menu starts at 5:00.</p>
+          <p>Park at Maison De Beaucours, 39 Rue Saint-Louis, almost next door. It’s listed as covered and open 24 hours, at CA$2 per 20 minutes.</p>
           <a class="call" href="tel:+14186947272" data-task="c-buche"><svg class="i"><use href="#phone"/></svg><b><span class="n">Book a table</span><span class="y">Table booked</span></b><span>The tourism office lists it as open January 1. <u>418-694-7272</u></span></a>
           <div class="order">
             <h4>What to order</h4>
@@ -915,15 +971,10 @@ dialog::backdrop{background:#0e1b33cc}
             <p class="no"><b>Skip</b> tourtière, ham, ribs, anything with bacon, the smoked meat (it’s pork here) and the “Dulton” poutine extra (ground pork). Also the onion soup and pâté chinois (red wine), the tartares, and the smoked trout (cured, not cooked). The pea soup may have ham, so ask.</p>
             <p class="btns"><button class="btn main" type="button" data-card><svg class="i"><use href="#talk"/></svg>French card</button><a class="btn" href="https://www.restolabuche.com/pdf/Menu2026.pdf?v=octobre">Full menu</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+La+Buche+49+Rue+Saint-Louis+Qu%C3%A9bec">Food photos on Google</a></p>
           </div>
-          <p style="margin-top:16px"><b>Full?</b> Bistro Le Sam, inside the Château, is also listed open January 1. It costs more. <a href="tel:+14186923861">418-692-3861</a></p>
+          <p style="margin-top:16px"><b>Full, or too tired to move again?</b> Have dinner at Bistro Le Sam inside the Château. It’s also listed open January 1, and costs more. <a href="tel:+14186923861">418-692-3861</a></p>
         </div>
       </li>
-      <li class="stop" id="fri-street" data-t="18:15-18:30 out">
-        <div class="hd"><time datetime="18:15">6:15 pm</time><h3>Down to the lit street</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Outside</li><li><svg class="i"><use href="#clock"/></svg>15 min</li><li>CA$7 each</li></ul></div>
-        <div class="pix"><figure><img src="photos/champlain-night.webp" width="933" height="949" alt="Narrow stone street at night strung with white Christmas lights, seen from above" loading="lazy" style="object-position:50% 62%"><figcaption>Rue du Petit-Champlain lit for Christmas</figcaption></figure></div>
-        <div class="bd"><p>Ride the funicular down and take the Petit-Champlain photo from street level. Skip the Breakneck Steps, which get icy.</p></div>
-      </li>
-      <li class="leg" data-t="18:35-19:10 car"><svg class="i"><use href="#car"/></svg><p><b>Walk to the car, then about 25 min</b> to the hotel<small>Pay for parking before you drive out. Warm shower, early night.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
+      <li class="leg" data-t="18:20-18:55 car"><svg class="i"><use href="#car"/></svg><p><b>28 to 40 min</b> to the hotel by the bridge<small>Done by 6:05? Take the 6:30 ferry instead, for the lit Château from the lounge. The next boat is 7:30.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
     </ol>
   </div>
 </section>
@@ -934,7 +985,7 @@ dialog::backdrop{background:#0e1b33cc}
     <div class="wrap">
       <p class="date">Saturday, January 2</p>
       <h2 id="h-sat">Falls and city lights</h2>
-      <p class="lede">A driving day with two big views. The Ice Hotel at the end is a bonus, not a must.</p>
+      <p class="lede">One big view in the morning, one from your dinner table, and warm places in between. <span data-way="aura home">The falls are the only stop that needs a coat.</span><span data-way="ice" hidden>Keep your coats handy for the falls and the Ice Hotel.</span></p>
     </div>
     <!-- Tall photo on phones, wide photo on bigger screens; the falls stop below uses the other one -->
     <picture class="lt"><source media="(min-width:900px)" srcset="photos/falls.webp" width="1400" height="934"><img src="photos/ice-cone.webp" width="1000" height="1250" alt="Frozen Montmorency Falls, with a mound of ice at its foot and a suspension bridge across the top" style="object-position:50% 38%"></picture>
@@ -942,102 +993,161 @@ dialog::backdrop{background:#0e1b33cc}
   </header>
 
   <div class="part day">
+    <!-- Two choices: after lunch, and after dinner. data-way names the choice an item belongs to. -->
+    <div class="wrap ways" id="sat-pick">
+      <fieldset class="presets" data-pick="sat">
+        <legend>After lunch, pick one</legend>
+        <button type="button" value="bfly" data-price="24" aria-pressed="true">Butterflies<span>CA$34 for two. Unusual, small and very warm</span></button>
+        <button type="button" value="basilica" data-price="0" aria-pressed="false">Sainte-Anne basilica<span>Free. Sit in a pew and look up</span></button>
+        <button type="button" value="civ" data-price="38" aria-pressed="false">Civilization museum<span>CA$54 for two. Lends out seats and wheelchairs</span></button>
+        <button type="button" value="nap" data-price="0" aria-pressed="false">Nap at the hotel<span>Free. About an hour in bed</span></button>
+      </fieldset>
+      <fieldset class="presets" data-pick="eve" style="margin-top:22px">
+        <legend>After dinner, pick one</legend>
+        <button type="button" value="aura" data-price="64" aria-pressed="true">AURA light show<span>CA$92 for two. You sit for all of it</span></button>
+        <button type="button" value="home" data-price="0" aria-pressed="false">Early night<span>Free. At the hotel by about 5:40</span></button>
+        <button type="button" value="ice" data-price="45" aria-pressed="false">Ice Hotel<span>CA$64 for two. About 24°F, on your feet, and only partly open</span></button>
+      </fieldset>
+      <p class="fine">The plan below follows your choices, and you can change them that day. Prices include tax.</p>
+    </div>
     <div class="wrap light" data-light></div>
     <ol class="wrap">
-      <li class="stop" id="sat-breakfast" data-t="8:20-9:00 in">
-        <div class="hd"><time datetime="08:20">8:20 am</time><h3>Breakfast, and pack for the day</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>At the hotel</li></ul></div>
+      <li class="stop" id="sat-breakfast" data-t="9:00-10:00 in">
+        <div class="hd"><time datetime="09:00">9:00&nbsp;am</time><h3>Breakfast, and pack for the day</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>At the hotel</li></ul></div>
         <div class="bd">
           <p>Listed 7 to 10 on weekends.</p>
           <ol class="do">
-            <li>Put your dinner outfits in the car. You won’t be back at the hotel before dinner.</li>
-            <li>Bring hand warmers, water, snacks and clean socks for BFLY.</li>
+            <li><span data-way="bfly basilica civ">Put your dinner outfits in the car. You won’t be back at the hotel before dinner.</span><span data-way="nap" hidden>Leave your dinner outfits in the room. You’re coming back to change.</span></li>
+            <li>Bring hand warmers, water and snacks<span data-way="bfly">, plus clean socks for the butterflies</span>.</li>
           </ol>
         </div>
       </li>
-      <li class="leg" data-t="9:10-9:50 car"><svg class="i"><use href="#car"/></svg><p><b>About 40 min</b> to Montmorency Falls<small>Manoir Montmorency, 2490 Avenue Royale</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Manoir+Montmorency%2C+2490+Avenue+Royale%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
-      <li class="stop" id="sat-falls" data-t="10:00-11:30 out">
-        <div class="hd"><time datetime="10:00">10:00 am</time><h3>Montmorency Falls</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Mostly outside</li><li><svg class="i"><use href="#clock"/></svg>Up to 1 hr 30 min</li></ul></div>
+      <li class="leg" data-t="10:15-10:55 car"><svg class="i"><use href="#car"/></svg><p><b>30 to 45 min</b> to Montmorency Falls<small>Park at Manoir Montmorency, 2490 Avenue Royale</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Manoir+Montmorency%2C+2490+Avenue+Royale%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="sat-falls" data-t="11:00-11:15 in,11:15-11:27 out,11:27-11:45 in">
+        <div class="hd"><time datetime="11:00">11:00&nbsp;am</time><h3>Montmorency Falls</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>10 to 15 min outside</li><li><svg class="i"><use href="#clock"/></svg>45 min in all</li></ul></div>
         <div class="pix"><div class="row" tabindex="0" role="group" aria-label="Photos of Montmorency Falls">
-          <figure><div class="shot"><picture><source media="(min-width:900px)" srcset="photos/ice-cone.webp" width="1000" height="1250"><img src="photos/falls.webp" width="1400" height="934" alt="Montmorency Falls frozen between walls of ice, with a footbridge across the top" loading="lazy" style="object-position:50% 42%"></picture><button class="lookin" type="button" data-look="bridge"><svg class="i"><use href="#around"/></svg>Stand on the bridge</button></div><figcaption>The falls in deep winter</figcaption></figure>
+          <figure><picture><source media="(min-width:900px)" srcset="photos/ice-cone.webp" width="1000" height="1250"><img src="photos/falls.webp" width="1400" height="934" alt="Montmorency Falls frozen between walls of ice, with a footbridge across the top" loading="lazy" style="object-position:50% 42%"></picture><figcaption>The falls in deep winter</figcaption></figure>
+          <figure><div class="gv" data-google="cable"><a href="https://www.google.com/maps/search/?api=1&amp;query=T%C3%A9l%C3%A9ph%C3%A9rique+Parc+de+la+Chute-Montmorency">See the cable car on Google</a></div><figcaption>The falls from inside the cable car, live from Google</figcaption></figure>
           <figure><img src="photos/cable-car.webp" width="822" height="548" alt="Yellow and white cable car marked Montmorency against a blue sky" loading="lazy"><figcaption>The cable car, in June</figcaption></figure>
         </div></div>
         <div class="bd">
+          <p>The cable car does the work. You see the falls through its windows and again from the bottom, so you can skip every long walk.</p>
           <a class="call" href="tel:+18006656527" data-task="c-falls"><svg class="i"><use href="#phone"/></svg><b><span class="n">Call first</span><span class="y">Called</span></b><span>Is the cable car running January 2, and from what time? The park’s site shows both 9:30 to 4:30 and 10 to 4, and wind or ice can close it. <u>1-800-665-6527</u></span></a>
           <ol class="do" style="margin-top:14px">
-            <li>Ride the cable car down instead of taking the stairs.</li>
-            <li>At the bottom, photograph the full falls and look for the ice cone.</li>
-            <li>Warm up in the lower station, then ride back up.</li>
-            <li>If she feels good and it isn’t icy, walk out on the suspension bridge.</li>
+            <li>The top station is about 3 minutes from the Manoir. Ride down inside the cabin.</li>
+            <li>At the bottom, step out for 10 minutes. Put her in front with the falls and the ice cone behind.</li>
+            <li>Warm up in the lower station, which has tables by tall windows. Then ride back up to lunch.</li>
           </ol>
-          <p class="tip" style="margin-top:14px"><b>Cable car closed?</b> See the falls from the top near the Manoir, then drive to the lower station lot for the full view. Both lots stay open in winter. You’ll also be outside for less time.</p>
+          <p class="tip" style="margin-top:14px"><b>Skip these two.</b> The suspension bridge is about a third of a mile each way from the Manoir. The foot of the falls is about half a mile each way from the lower station. You can stand on the bridge below instead.</p>
+          <p class="tip" style="margin-top:14px"><b>Cable car closed?</b> Drive around to the lower station lot, 7 to 9 minutes. The falls are in view from there, a few steps from the car. Both lots stay open in winter.</p>
           <p class="fine">Per person before tax: park entry CA$10.42, cable car CA$14.95 round trip.</p>
+          <p class="btns"><button class="btn" type="button" data-look="icefalls"><svg class="i"><use href="#around"/></svg>Winter view from the bottom</button><button class="btn" type="button" data-look="bridge"><svg class="i"><use href="#around"/></svg>Stand on the bridge</button></p>
         </div>
       </li>
-      <li class="stop" id="sat-manoir" data-t="11:45-12:25 in">
-        <div class="hd"><time datetime="11:45">11:45 am</time><h3>Light lunch at the Manoir</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm stop</li><li><svg class="i"><use href="#clock"/></svg>40 min</li></ul></div>
+      <li class="stop" id="sat-manoir" data-t="11:50-12:45 in">
+        <div class="hd"><time datetime="11:50">11:50&nbsp;am</time><h3>Lunch at the Manoir</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm stop</li><li><svg class="i"><use href="#clock"/></svg>55 min</li></ul></div>
         <div class="pix"><figure><img src="photos/manoir.webp" width="867" height="578" alt="Long white manor house with green trim and a Québec flag, dusted with snow" loading="lazy"><figcaption>Manoir Montmorency after an April snowfall</figcaption></figure></div>
         <div class="bd">
-          <p>Soup or a snack and a hot drink. Dinner is early, so keep it small. The park lists a winter bistro menu over the holidays, but not its dishes or prices.</p>
-          <a class="call" href="tel:+18445224883" data-task="c-falls"><svg class="i"><use href="#phone"/></svg><b><span class="n">Call first</span><span class="y">Called</span></b><span>Is lunch served January 2? Any soup without pork? <u>1-844-522-4883</u></span></a>
+          <p>The winter bistro is listed every day from 11:30 to 3:30 through January 3, with pizzas, soups and desserts. Dinner is early, so keep it light.</p>
+          <a class="call" href="tel:+18445224883" data-task="c-falls"><svg class="i"><use href="#phone"/></svg><b><span class="n">Call first</span><span class="y">Called</span></b><span>Is the bistro open January 2? Any soup or pizza without pork? <u>1-844-522-4883</u></span></a>
           <p class="btns"><button class="btn" type="button" data-card><svg class="i"><use href="#talk"/></svg>French card</button></p>
         </div>
       </li>
-      <li class="leg" data-t="12:30-12:55 car"><svg class="i"><use href="#car"/></svg><p><b>About 25 min</b> to BFLY<small>6525 Boulevard de l’Ormière. Free parking</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=BFLY%2C+6525+Boulevard+de+l%27Ormi%C3%A8re%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
-      <li class="stop" id="sat-bfly" data-t="13:00-14:10 in">
-        <div class="hd"><time datetime="13:00">1:00 pm</time><h3>Butterflies at BFLY<span class="opt">Not decided</span></h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Very warm, about 81°F</li><li><svg class="i"><use href="#clock"/></svg>1 hr 10 min</li></ul></div>
+
+      <li class="leg" data-way="bfly" data-t="12:50-13:12 car"><svg class="i"><use href="#car"/></svg><p><b>14 to 24 min</b> to BFLY<small>6525 Boulevard de l’Ormière. Free parking</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=BFLY%2C+6525+Boulevard+de+l%27Ormi%C3%A8re%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="sat-bfly" data-way="bfly" data-t="13:15-14:05 in">
+        <div class="hd"><time datetime="13:15">1:15&nbsp;pm</time><h3>Butterflies at BFLY</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Very warm, about 81°F</li><li><svg class="i"><use href="#clock"/></svg>30 to 50 min</li></ul></div>
         <div class="bd">
-          <p>Domes full of free-flying butterflies, then a mirror maze. Open 9 to 5 on January 2, last entry 4:30.</p>
+          <p>Four small domes full of free-flying butterflies, then a mirror maze. Listed 9 to 5 on January 2, last entry 4:30.</p>
           <ol class="do">
             <li>Socks are required. No shoes inside.</li>
             <li>Leave coats in the changing room, bring her water and take breaks from the heat.</li>
             <li>Use the free nectar sticks to bring butterflies close. Best photo: one landing on her hand.</li>
-            <li>The maze takes 5 to 10 minutes. It’s dark with colored lights, so go slowly.</li>
+            <li>BFLY says to plan 20 to 30 minutes for the butterflies and 5 to 10 for the maze. The maze is dark, so go slowly or skip it.</li>
           </ol>
-          <p class="fine">Per person before tax: butterflies CA$15, maze add-on CA$7. All four activities are CA$34, but there isn’t time for them. Tickets are non-refundable, so book only once you’ve decided.</p>
+          <p class="fine">Per person before tax: butterflies CA$15, maze add-on CA$7. Tickets are non-refundable, so book only once you’ve decided.</p>
           <p class="btns"><a class="btn main" href="https://www.bfly.ca/en/quebec/schedule-and-pricings/">Hours and tickets</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=BFLY+Qu%C3%A9bec+6525+Boulevard+de+l%27Ormi%C3%A8re">Photos on Google</a></p>
-          <details class="more">
-            <summary>Other ways to use this time</summary>
-            <ul class="plain">
-              <li><b>Rest, or a longer lunch.</b> Free, and Saturday is the busiest day.</li>
-              <li><b>Fine arts museum (MNBAQ).</b> Warm, with seats, and close to dinner.</li>
-              <li><b>Observatoire de la Capitale.</b> High city views, though Ciel! has a similar one.</li>
-              <li><b>Musée de la civilisation.</b> In Old Québec, so you’d park again.</li>
-              <li><b>Sainte-Anne-de-Beaupré basilica.</b> Free, but it adds driving the other way.</li>
-              <li><b>Lévis ferry.</b> Easier on Friday morning.</li>
-            </ul>
-            <p class="fine" style="margin:0 0 16px">Check January 2 hours and prices before you pick one of these.</p>
-          </details>
+          <p class="fine"><a href="#sat-pick">Pick something else</a></p>
         </div>
       </li>
-      <li class="leg" data-t="14:15-14:40 car"><svg class="i"><use href="#car"/></svg><p><b>About 25 min</b> to Grande Allée<small>Park at Hôtel Le Concorde, 1225 Cours du Général-De Montcalm (paid)</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=H%C3%B4tel+Le+Concorde+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
+      <li class="leg" data-way="bfly" data-t="14:10-14:45 car"><svg class="i"><use href="#car"/></svg><p><b>18 to 40 min</b> to Grande Allée<small>Park at Hôtel Le Concorde, 1225 Cours du Général-De Montcalm (paid)</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=H%C3%B4tel+Le+Concorde+Qu%C3%A9bec&amp;waypoints=Fontaine+de+Tourny%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
+
+      <li class="leg" data-way="basilica" data-t="12:50-13:20 car" hidden><svg class="i"><use href="#car"/></svg><p><b>22 to 35 min</b> to the basilica<small>10018 Avenue Royale, Sainte-Anne-de-Beaupré. Free parking</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sanctuaire+Sainte-Anne-de-Beaupr%C3%A9%2C+10018+Avenue+Royale&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="sat-basilica" data-way="basilica" data-t="13:20-14:05 in" hidden>
+        <div class="hd"><time datetime="13:20">1:20&nbsp;pm</time><h3>Sainte-Anne-de-Beaupré</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Indoors, with pews</li><li><svg class="i"><use href="#clock"/></svg>45 min</li><li>Free</li></ul></div>
+        <div class="pix"><div class="row" tabindex="0" role="group" aria-label="Photos of the basilica">
+          <figure><img src="photos/basilica.webp" width="1400" height="933" alt="Long stone nave with rows of wooden pews, gold side aisles and a mosaic ceiling above the altar" loading="lazy"><figcaption>Inside the basilica in April 2022</figcaption></figure>
+          <figure><div class="gv" data-google="basilica"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sanctuaire+Sainte-Anne-de-Beaupr%C3%A9">See the basilica on Google</a></div><figcaption>The nave, live from Google</figcaption></figure>
+        </div></div>
+        <div class="bd">
+          <p>One of Québec’s great churches: gold mosaics, stained glass and carved stone everywhere. Listed 9 to 5 on Saturdays.</p>
+          <ol class="do">
+            <li>The front door is a short walk from the parking lot.</li>
+            <li>Sit in the middle and look up. The ceiling is the best part.</li>
+            <li>Keep your voices low. People are there to pray.</li>
+          </ol>
+          <p class="btns"><a class="btn" href="https://sanctuairesainteanne.org/en/pages/site-schedule">Opening hours</a></p>
+          <p class="fine"><a href="#sat-pick">Pick something else</a></p>
+        </div>
+      </li>
+      <li class="leg" data-way="basilica" data-t="14:10-14:50 car" hidden><svg class="i"><use href="#car"/></svg><p><b>28 to 50 min</b> to Grande Allée<small>Park at Hôtel Le Concorde, 1225 Cours du Général-De Montcalm (paid)</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=H%C3%B4tel+Le+Concorde+Qu%C3%A9bec&amp;waypoints=Fontaine+de+Tourny%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
+
+      <li class="leg" data-way="civ" data-t="12:50-13:12 car" hidden><svg class="i"><use href="#car"/></svg><p><b>14 to 24 min</b> to the museum<small>Park in the Place des Canotiers garage, 40 Rue Dalhousie (paid)</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Stationnement+Place+des+Canotiers%2C+40+Rue+Dalhousie%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="sat-civ" data-way="civ" data-t="13:15-14:45 in" hidden>
+        <div class="hd"><time datetime="13:15">1:15&nbsp;pm</time><h3>Musée de la civilisation</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm inside</li><li><svg class="i"><use href="#clock"/></svg>1 hr 30 min</li><li>CA$54 for two</li></ul></div>
+        <div class="pix"><figure><div class="gv" data-google="civ"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e+de+la+civilisation+Qu%C3%A9bec">See the museum on Google</a></div><figcaption>The museum’s main hall, live from Google</figcaption></figure></div>
+        <div class="bd">
+          <p>85 Rue Dalhousie, across from the garage. Listed 10 to 5 on January 2.</p>
+          <ol class="do">
+            <li>At the cloakroom, borrow a portable seat or a wheelchair. Both are free.</li>
+            <li>Start with <b>This Is Our Story,</b> about Québec’s 11 Indigenous nations. Then try <b>Pleasures</b> or <b>The Machine,</b> a time-travel adventure.</li>
+            <li>The café inside is listed 10 to 5, with hot drinks and warm meals.</li>
+          </ol>
+          <p class="fine">Per person with tax: CA$27 for ages 35 to 64, CA$22 for 18 to 34. A little less online.</p>
+          <p class="btns"><a class="btn main" href="https://mcq.org/en/visit/schedule-and-rates/">Hours and tickets</a><button class="btn" type="button" data-look="garage"><svg class="i"><use href="#around"/></svg>See the garage sign</button></p>
+          <p class="fine"><a href="#sat-pick">Pick something else</a></p>
+        </div>
+      </li>
+      <li class="leg" data-way="civ" data-t="14:50-15:08 car" hidden><svg class="i"><use href="#car"/></svg><p><b>9 to 20 min</b> to Grande Allée<small>Park at Hôtel Le Concorde, 1225 Cours du Général-De Montcalm (paid)</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=H%C3%B4tel+Le+Concorde+Qu%C3%A9bec&amp;waypoints=Fontaine+de+Tourny%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
+
+      <li class="leg" data-way="nap" data-t="12:50-13:28 car" hidden><svg class="i"><use href="#car"/></svg><p><b>30 to 45 min</b> back to the hotel</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="sat-nap" data-way="nap" data-t="13:30-14:35 in" hidden>
+        <div class="hd"><time datetime="13:30">1:30&nbsp;pm</time><h3>Nap at the hotel</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>At the hotel</li><li><svg class="i"><use href="#clock"/></svg>About 1 hour</li></ul></div>
+        <div class="bd">
+          <p>An hour in a real bed, then dress for dinner in your own room.</p>
+          <ol class="do">
+            <li>Set an alarm for 2:20.</li>
+            <li>Leave by 2:40. Google’s slower estimate gets you to dinner right at 3:30.</li>
+          </ol>
+          <p class="fine"><a href="#sat-pick">Pick something else</a></p>
+        </div>
+      </li>
+      <li class="leg" data-way="nap" data-t="14:40-15:20 car" hidden><svg class="i"><use href="#car"/></svg><p><b>28 to 50 min</b> to Grande Allée<small>Park at Hôtel Le Concorde, 1225 Cours du Général-De Montcalm (paid)</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=H%C3%B4tel+Le+Concorde+Qu%C3%A9bec&amp;waypoints=Fontaine+de+Tourny%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
     </ol>
   </div>
 
   <div class="part gold">
     <ol class="wrap">
-      <li class="stop" id="sat-allee" data-t="14:40-15:25 out">
-        <div class="hd"><time datetime="14:40">2:40 pm</time><h3>Grande Allée photo walk<span class="opt">Optional</span></h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>Outside</li><li><svg class="i"><use href="#clock"/></svg>Up to 45 min</li></ul></div>
+      <li class="stop" id="sat-allee">
+        <div class="hd"><h3>Two photos from the car</h3><ul class="facts"><li class="w"><svg class="i"><use href="#car"/></svg>Stay in the car</li><li>On your way to dinner</li></ul></div>
         <div class="pix"><div class="row" tabindex="0" role="group" aria-label="Photos of Grande Allée">
           <figure><img src="photos/tourny.webp" width="1400" height="933" alt="Fountain wrapped for winter in garlands and ringed with red flowers and evergreens on snowy ground" loading="lazy"><figcaption>The Fontaine de Tourny dressed for winter, December 2018</figcaption></figure>
           <figure><img src="photos/parliament.webp" width="948" height="312" alt="Parliament building floodlit on a snowy night" loading="lazy"><figcaption>The Parliament Building on a December night</figcaption></figure>
         </div></div>
         <div class="bd">
-          <ol class="do">
-            <li>The Fontaine de Tourny with the Parliament Building behind it.</li>
-            <li>Saint-Louis Gate in the old city wall.</li>
-          </ol>
-          <p class="tip" style="margin-top:14px"><b>This is your spare time.</b> Running late, or too cold? Skip it and go up to Ciel! early.</p>
+          <p>The road circles the Fontaine de Tourny, with the Parliament Building right behind it. She takes the photos while you drive. Miss it? Go around again.</p>
+          <p class="tip" style="margin-top:14px"><b>This is your spare time.</b> Anything left over is for sitting down. Drop her at the door of Hôtel Le Concorde, then park.</p>
         </div>
       </li>
     </ol>
   </div>
 
-  <div class="sunset"><svg aria-hidden="true"><use href="#dusk"/></svg><div class="wrap"><p>Sunset from your table<small>About 4:07 pm, while the restaurant turns</small></p></div></div>
+  <div class="sunset"><svg aria-hidden="true"><use href="#dusk"/></svg><div class="wrap"><p>Sunset from your table<small>About 4:07&nbsp;pm, while the restaurant turns</small></p></div></div>
 
   <div class="part night">
     <ol class="wrap">
       <li class="stop" id="sat-ciel" data-t="15:30-17:00 in">
-        <div class="hd"><time datetime="15:30">3:30 pm</time><h3>Revolving dinner at Ciel!</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm inside</li><li><svg class="i"><use href="#clock"/></svg>1 hr 30 min</li><li>About CA$130 for two</li></ul></div>
+        <div class="hd"><time datetime="15:30">3:30&nbsp;pm</time><h3>Revolving dinner at Ciel!</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Warm inside</li><li><svg class="i"><use href="#clock"/></svg>1 hr 30 min</li><li>About CA$130 for two</li></ul></div>
         <div class="pix"><div class="row" tabindex="0" role="group" aria-label="Photos of Ciel!">
           <figure><div class="gv" data-google="ciel"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ciel!+Bistro-Bar+Qu%C3%A9bec">See Ciel! on Google</a></div><figcaption>A window table at Ciel! after dark, live from Google</figcaption></figure>
           <figure><img src="photos/ciel-night.webp" width="1400" height="933" alt="Grande Allée glowing gold through the city at night, seen from high above" loading="lazy"><figcaption>The night view from the same building</figcaption></figure>
@@ -1045,7 +1155,7 @@ dialog::backdrop{background:#0e1b33cc}
         </div></div>
         <div class="bd">
           <p>28th floor of Hôtel Le Concorde. This is the one to dress up for. Stay a full turn: daylight, sunset, then city lights.</p>
-          <a class="call" href="tel:+14186405802" data-task="c-ciel"><svg class="i"><use href="#phone"/></svg><b><span class="n">Book a window table</span><span class="y">Table booked</span></b><span>Listed open 8:30 am to 10 pm on Saturdays. Ask if the main menu is on at 3:30. <u>418-640-5802</u></span></a>
+          <a class="call" href="tel:+14186405802" data-task="c-ciel"><svg class="i"><use href="#phone"/></svg><b><span class="n">Book a window table</span><span class="y">Table booked</span></b><span>Listed open 8:30&nbsp;am to 10&nbsp;pm on Saturdays. Ask if the main menu is on at 3:30. <u>418-640-5802</u></span></a>
           <div class="order">
             <h4>What to order</h4>
             <dl>
@@ -1060,27 +1170,55 @@ dialog::backdrop{background:#0e1b33cc}
           </div>
         </div>
       </li>
-      <li class="leg" data-t="17:00-17:35 car"><svg class="i"><use href="#car"/></svg><p><b>About 35 min</b> to the Ice Hotel<small>Tired, or it isn’t open? Go straight back to the hotel. 2280 Boulevard Valcartier, free parking</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=H%C3%B4tel+de+Glace%2C+2280+boulevard+Valcartier&amp;travelmode=driving">Directions</a></li>
-      <li class="stop" id="sat-ice" data-t="17:45-18:45 out">
-        <div class="hd"><time datetime="17:45">5:45 pm</time><h3>The Ice Hotel<span class="opt">Optional</span></h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>About 24°F inside</li><li><svg class="i"><use href="#clock"/></svg>45 min to 1 hour</li></ul></div>
+
+      <li class="leg" data-way="aura" data-t="17:00-17:10 car"><svg class="i"><use href="#car"/></svg><p><b>6 to 14 min</b> to the show<small>Drop her by the church, then park at 450 Rue du Parvis (paid), about 2 minutes’ walk away.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=450+Rue+du+Parvis%2C+Qu%C3%A9bec&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="sat-aura" data-way="aura" data-t="17:10-18:15 in">
+        <div class="hd"><time datetime="17:30">5:30&nbsp;pm</time><h3>AURA light show</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>Indoors, seated</li><li><svg class="i"><use href="#clock"/></svg>45 min</li><li>CA$92 for two</li></ul></div>
+        <div class="pix"><figure><div class="gv" data-google="church"><a href="https://www.google.com/maps/search/?api=1&amp;query=%C3%89glise+Saint-Roch+Qu%C3%A9bec">See the church on Google</a></div><figcaption>Saint-Roch church on an ordinary day, live from Google. The show lights up all of this.</figcaption></figure></div>
+        <div class="bd">
+          <p>A Québec original by Moment Factory. Light, projections and orchestral music fill Saint-Roch, the city’s largest church, while you sit and look up. The address is 385&nbsp;Rue du Parvis.</p>
+          <ol class="do">
+            <li>Be there by 5:15. Doors open 20 minutes before and close when it starts. Nobody gets in late.</li>
+            <li>The front door is up a big staircase. Ask the staff there for the step-free way in.</li>
+            <li>Seats are first come, first served. Use the restroom before it starts.</li>
+            <li>Keep your jackets. The church can be cool in the evening.</li>
+          </ol>
+          <p class="tip" style="margin-top:14px"><b>Want the evening free?</b> AURA also plays at 2:30 that day. See it instead of the after-lunch stop, and you’re at the hotel by about 5:40.</p>
+          <p class="fine">CA$40 each plus tax on January 2. On December 30 the 2:30, 4:00 and 5:30 shows were all still on sale. No refunds, and no changes this close to the day, so buy once you know you’re going.</p>
+          <p class="btns"><a class="btn main" href="https://auraeglisesaintroch.com/en/">Tickets</a></p>
+          <p class="fine"><a href="#sat-pick">Pick something else</a></p>
+        </div>
+      </li>
+      <li class="leg" data-way="aura" data-t="18:20-18:55 car"><svg class="i"><use href="#car"/></svg><p><b>22 to 40 min</b> to the hotel<small>Back around 7:00. Pack tonight.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
+
+      <li class="leg" data-way="home" data-t="17:05-17:40 car" hidden><svg class="i"><use href="#car"/></svg><p><b>24 to 40 min</b> to the hotel</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="sat-home" data-way="home" data-t="17:40-20:00 in" hidden>
+        <div class="hd"><time datetime="17:40">About 5:40&nbsp;pm</time><h3>Early night</h3><ul class="facts"><li class="w"><svg class="i"><use href="#cup"/></svg>At the hotel</li></ul></div>
+        <div class="bd"><p>A swim, a warm shower and bed. The pool is listed open until 10&nbsp;pm. Pack tonight, so tomorrow is easy.</p><p class="fine"><a href="#sat-pick">Pick something else</a></p></div>
+      </li>
+
+      <li class="leg" data-way="ice" data-t="17:00-17:42 car" hidden><svg class="i"><use href="#car"/></svg><p><b>30 to 50 min</b> to the Ice Hotel<small>2280 Boulevard Valcartier, free parking</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=H%C3%B4tel+de+Glace%2C+2280+boulevard+Valcartier&amp;travelmode=driving">Directions</a></li>
+      <li class="stop" id="sat-ice" data-way="ice" data-t="17:45-18:30 out" hidden>
+        <div class="hd"><time datetime="17:45">5:45&nbsp;pm</time><h3>The Ice Hotel</h3><ul class="facts"><li class="c"><svg class="i"><use href="#snow"/></svg>About 24°F inside</li><li><svg class="i"><use href="#clock"/></svg>45 min at most</li></ul></div>
         <div class="pix"><div class="row" tabindex="0" role="group" aria-label="Photos of the Ice Hotel">
           <figure><div class="shot"><img src="photos/ice-hall.webp" width="1280" height="850" alt="Vaulted snow hall with clear ice columns and fish carved into the ceiling" loading="lazy"><button class="lookin" type="button" data-look="ice"><svg class="i"><use href="#around"/></svg>Look around</button></div><figcaption>The great hall in 2011. The design changes every winter.</figcaption></figure>
           <figure><img src="photos/ice-suite.webp" width="1267" height="840" alt="Bedroom of ice lit deep blue, with a fireplace and a bed on an ice base" loading="lazy"><figcaption>A suite in 2011</figcaption></figure>
           <figure><img src="photos/ice-door.webp" width="1000" height="1250" alt="Pointed blue ice doorway with open wooden doors" loading="lazy"><figcaption>The entrance in 2008</figcaption></figure>
         </div></div>
         <div class="bd">
-          <p>Listed 10 am to midnight on January 2, if the weather let them build it. It opens in stages, so early in the season some rooms may not be finished.</p>
-          <a class="call" href="tel:+18883845524" data-task="c-ice"><svg class="i"><use href="#phone"/></svg><b><span class="n">Call before you buy</span><span class="y">Called</span></b><span>Is it open January 2, and are the suites ready? <u>1-888-384-5524</u></span></a>
+          <p><b>It may be mostly unfinished.</b> On December 30 the resort said it was opening the ice bar first, and the other areas over the next days if the weather allows.</p>
+          <a class="call" href="tel:+18883845524" data-task="c-ice"><svg class="i"><use href="#phone"/></svg><b><span class="n">Call before you buy</span><span class="y">Called</span></b><span>Which rooms are open January 2? Are the hall, chapel and suites ready? <u>1-888-384-5524</u></span></a>
           <ol class="do" style="margin-top:14px">
             <li>Start in the Grand Hall, then the ice chapel.</li>
-            <li>Walk the themed suites before 8 pm, when they’re kept for overnight guests. The colored light makes great portraits.</li>
+            <li>Walk the themed suites before 8&nbsp;pm, when they’re kept for overnight guests. The colored light makes great portraits.</li>
             <li>Look at the ice bar. Non-alcoholic drinks only.</li>
             <li>Leave whenever you’re cold, and watch your footing.</li>
           </ol>
           <p class="fine">Per person before tax: CA$27.99 online, CA$34.99 at the door. Cards only, no cash.</p>
+          <p class="fine"><a href="#sat-pick">Pick something else</a></p>
         </div>
       </li>
-      <li class="leg" data-t="18:45-19:30 car"><svg class="i"><use href="#car"/></svg><p><b>About 45 min</b> to the hotel<small>Back around 7:30. Pack tonight.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
+      <li class="leg" data-way="ice" data-t="18:30-19:10 car" hidden><svg class="i"><use href="#car"/></svg><p><b>35 to 45 min</b> to the hotel<small>Back around 7:15. Pack tonight.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quality+Inn+%26+Suites%2C+5800+Rue+des+Arpents%2C+L%C3%A9vis&amp;travelmode=driving">Directions</a></li>
     </ol>
   </div>
 </section>
@@ -1107,6 +1245,8 @@ dialog::backdrop{background:#0e1b33cc}
             <li>Look at <a href="https://www.quebec511.info/">Québec 511</a> before you go.</li>
             <li>Leave when you’re ready, ideally by 10:00. Check-out is 11.</li>
           </ol>
+          <p class="tip" style="margin-top:14px"><b>One last look?</b> Terrasse du Chevalier-de-Lévis is 7 to 12 min from the hotel and faces the Château across the river. Step out, take the photo, get back in.</p>
+          <p class="btns"><button class="btn" type="button" data-look="lookout"><svg class="i"><use href="#around"/></svg>See that view</button></p>
         </div>
       </li>
       <li class="leg" data-t="9:00-11:40 car"><svg class="i"><use href="#car"/></svg><p><b>About 2 hr 30 min</b> to Magog<small>A-20 West, then A-55 South. Stretch at the Melbourne service area on the way.</small></p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=St-Hubert%2C+1615+Chemin+de+la+Rivi%C3%A8re-aux-Cerises%2C+Magog&amp;travelmode=driving">Directions</a></li>
@@ -1177,9 +1317,9 @@ dialog::backdrop{background:#0e1b33cc}
       <li><label><input type="checkbox" id="c-hotel"><div><h4>Hotel</h4><p>Hold the room for an arrival as late as 2&nbsp;am on January 1, and check the booking is in their system. Ask for January 1 breakfast and pool hours.</p></div></label><p class="btns"><a class="btn main" href="tel:+14188331212"><svg class="i"><use href="#phone"/></svg>418-833-1212</a></p></li>
       <li><label><input type="checkbox" id="c-buche"><div><h4>La Bûche</h4><p>Table for two, January 1 at 5:00. Which dishes have no pork and no alcohol?</p></div></label><p class="btns"><a class="btn main" href="tel:+14186947272"><svg class="i"><use href="#phone"/></svg>418-694-7272</a></p></li>
       <li><label><input type="checkbox" id="c-ciel"><div><h4>Ciel!</h4><p>Window table for two, January 2 at 3:30. Is the main menu on then? Which dishes are fully cooked, with no pork or wine?</p></div></label><p class="btns"><a class="btn main" href="tel:+14186405802"><svg class="i"><use href="#phone"/></svg>418-640-5802</a></p></li>
-      <li><label><input type="checkbox" id="c-jan1"><div><h4>Open January 1?</h4><p>Three quick ones for Friday: Tim Hortons, the taffy shop and the funicular.</p></div></label><p class="btns"><a class="btn" href="tel:+14185241759"><svg class="i"><use href="#phone"/></svg>Tim Hortons</a><a class="btn" href="tel:+14186925875"><svg class="i"><use href="#phone"/></svg>Taffy shop</a><a class="btn" href="tel:+14186921132"><svg class="i"><use href="#phone"/></svg>Funicular</a></p></li>
-      <li><label><input type="checkbox" id="c-falls"><div><h4>Montmorency Falls</h4><p>Is the cable car running January 2, and from what time? Does the Manoir serve lunch?</p></div></label><p class="btns"><a class="btn" href="tel:+18006656527"><svg class="i"><use href="#phone"/></svg>Park</a><a class="btn" href="tel:+18445224883"><svg class="i"><use href="#phone"/></svg>Manoir</a></p></li>
-      <li><label><input type="checkbox" id="c-ice"><div><h4>Ice Hotel</h4><p>Is it open for visits January 2, and are the suites ready? Buy nothing until they say yes.</p></div></label><p class="btns"><a class="btn" href="tel:+18883845524"><svg class="i"><use href="#phone"/></svg>1-888-384-5524</a></p></li>
+      <li><label><input type="checkbox" id="c-fri"><div><h4>Open January 1?</h4><p>Three quick ones for Friday: the Tim Hortons in Lévis, the funicular, and Bistro Le Sam in the Château. Ask Le Sam for a window table at 3:20.</p></div></label><p class="btns"><a class="btn" href="tel:+14188374774"><svg class="i"><use href="#phone"/></svg>Tim Hortons</a><a class="btn" href="tel:+14186921132"><svg class="i"><use href="#phone"/></svg>Funicular</a><a class="btn" href="tel:+14186923861"><svg class="i"><use href="#phone"/></svg>Le Sam</a></p></li>
+      <li><label><input type="checkbox" id="c-falls"><div><h4>Montmorency Falls</h4><p>Is the cable car running January 2, and from what time? Is the Manoir’s bistro open, and is there anything without pork?</p></div></label><p class="btns"><a class="btn" href="tel:+18006656527"><svg class="i"><use href="#phone"/></svg>Park</a><a class="btn" href="tel:+18445224883"><svg class="i"><use href="#phone"/></svg>Manoir</a></p></li>
+      <li data-way="ice" hidden><label><input type="checkbox" id="c-ice"><div><h4>Ice Hotel</h4><p>Which rooms are open January 2? It started with only the ice bar. Buy nothing until they tell you.</p></div></label><p class="btns"><a class="btn" href="tel:+18883845524"><svg class="i"><use href="#phone"/></svg>1-888-384-5524</a></p></li>
       <li><label><input type="checkbox" id="c-hub"><div><h4>St-Hubert in Magog</h4><p>Open Sunday, January 3? Any pork in the gravy?</p></div></label><p class="btns"><a class="btn" href="tel:+18198682020"><svg class="i"><use href="#phone"/></svg>819-868-2020</a></p></li>
     </ul>
   </div>
@@ -1189,11 +1329,12 @@ dialog::backdrop{background:#0e1b33cc}
     <ul class="todo pack" style="margin-top:12px">
       <li><label><input type="checkbox" id="p-docs"><span>Both passports, driver’s license, car registration and car insurance card</span></label></li>
       <li><label><input type="checkbox" id="p-ins"><span>Travel medical insurance that covers Canada and any current health condition. Read what it leaves out.</span></label></li>
-      <li><label><input type="checkbox" id="p-wear"><span>Winter coats, gloves, hats, waterproof boots with grip and warm socks, plus a clean pair for BFLY</span></label></li>
+      <li><label><input type="checkbox" id="p-wear"><span>Winter coats, gloves, hats, waterproof boots with grip and warm socks, plus a clean pair for the butterflies</span></label></li>
       <li><label><input type="checkbox" id="p-dress"><span>Dressy outfits for La Bûche and Ciel!, and layers that fit under them</span></label></li>
       <li><label><input type="checkbox" id="p-phone"><span>Phone chargers, a power bank, offline maps and Canada roaming</span></label></li>
       <li><label><input type="checkbox" id="p-car"><span>Car: tire tread, winter washer fluid, ice scraper, small shovel, blanket, flashlight and jumper cables</span></label></li>
       <li><label><input type="checkbox" id="p-money"><span>A card with no foreign fees, and about CA$40 in cash. The funicular takes cash only.</span></label></li>
+      <li data-way="aura"><label><input type="checkbox" id="p-aura"><span>AURA tickets for Saturday at 5:30, once you’re sure you’re going. They can’t be refunded.</span></label><p class="btns"><a class="btn" href="https://auraeglisesaintroch.com/en/">AURA tickets</a></p></li>
       <li><label><input type="checkbox" id="p-snack"><span>Water, crackers, ginger candy and any medicine, within reach in the car</span></label></li>
       <li><label><input type="checkbox" id="p-eat"><span>Wednesday night: a full tank, and Thursday’s dinner wrapped to eat in the car</span></label></li>
       <li><label><input type="checkbox" id="p-road"><span>Roads and fireworks checked on Thursday, then roads again before each long drive</span></label><p class="btns"><a class="btn" href="https://www.waterville.com/event-calendar/2026-nye-fireworks-show">Fireworks page</a><a class="btn" href="https://newengland511.org/">New England 511</a><a class="btn" href="https://www.quebec511.info/">Québec 511</a></p></li>
@@ -1205,24 +1346,31 @@ dialog::backdrop{background:#0e1b33cc}
     <h3 class="head2">Good to know</h3>
     <div class="two even facts2">
       <div><h4>Ordering in French</h4><p>A card you can show your server: no pork, no alcohol, everything cooked through.</p><p class="btns"><button class="btn main" type="button" data-card><svg class="i"><use href="#talk"/></svg>Open the French card</button></p></div>
-      <div><h4>“Listed” isn’t confirmed</h4><p>It means a website says so. Holiday hours change, so the calls above still matter. Drive times are estimates. Thursday’s follow Google’s usual range for that hour, without snow or a slow border.</p></div>
-      <div><h4>Checked on December 26</h4><ul class="plain">
-        <li><a href="https://www.quebec-cite.com/en/restaurants-quebec-city/restaurants-open-holidays">Restaurants open January 1</a> and the <a href="https://www.quebec-cite.com/en/what-to-do-quebec-city/events/christmas-at-the-quartier-petit-champlain">Petit-Champlain choirs</a></li>
+      <div><h4>“Listed” isn’t confirmed</h4><p>It means a website says so. Holiday hours change, so the calls above still matter. Drive times are Google’s usual range for that day and hour, without snow or a slow border.</p></div>
+      <div><h4>Checked on December 30</h4><ul class="plain">
+        <li>January 1 and 2 hours and prices at the <a href="https://www.mnbaq.org/en/plan-your-visit/practical-information">fine arts museum</a> and <a href="https://mcq.org/en/visit/schedule-and-rates/">civilization museum</a></li>
+        <li><a href="https://auraeglisesaintroch.com/en/">AURA</a> times and price, and that <a href="https://auraeglisesaintroch.com/en/faq/">you sit</a> for it</li>
+        <li><a href="https://sanctuairesainteanne.org/en/pages/site-schedule">Sainte-Anne basilica</a> hours</li>
+        <li><a href="https://www.sepaq.com/en/destinations/parc-chute-montmorency/plan/food-services-and-shop">Winter bistro</a> at the Manoir</li>
+        <li><a href="https://www.traversiers.com/en/our-ferries/quebec-city-levis-ferry/schedule">Ferry</a> times for January 1</li>
+        <li><a href="https://www.quebec-cite.com/en/restaurants-quebec-city/restaurants-open-holidays">Restaurants open January 1</a>, and <a href="https://www.bonvieuxquebec.com/stationnement-vieux-quebec/">garages in Old Québec</a></li>
+        <li><a href="https://www.valcartier.com/en/plan-your-visit/hours-and-calendar/">Ice Hotel</a> opening, and Waterville Valley’s <a href="https://www.waterville.com/event-calendar/2026-nye-fireworks-show">fireworks</a></li>
+      </ul></div>
+      <div><h4>Checked on December 26 and 27</h4><ul class="plain">
         <li><a href="https://www.bfly.ca/en/quebec/schedule-and-pricings/">BFLY</a> hours and prices</li>
-        <li><a href="https://www.valcartier.com/en/plan-your-visit/hours-and-calendar/">Ice Hotel</a> hours and prices</li>
         <li>Menus at <a href="https://www.restolabuche.com/pdf/Menu2026.pdf?v=octobre">La Bûche</a> and <a href="https://cielbistrobar.com/#/menus/ciel_le_menu/">Ciel!</a></li>
-        <li><a href="https://www.traversiers.com/en/our-ferries/quebec-city-levis-ferry/fares">Ferry</a> times and fares, and the <a href="https://funiculaire.ca/">funicular</a> fare</li>
+        <li>The <a href="https://funiculaire.ca/">funicular</a> fare and <a href="https://www.traversiers.com/en/our-ferries/quebec-city-levis-ferry/fares">ferry fares</a></li>
         <li><a href="https://www.ville.quebec.qc.ca/citoyens/mobilite/stationnement/copilote-plus/">Free city parking</a> on January 1</li>
-        <li>Waterville Valley <a href="https://www.waterville.com/event-calendar/2026-nye-fireworks-show">fireworks</a> and <a href="https://www.waterville.com/getting-here">winter directions</a>, and Québec City’s <a href="https://www.kaleidoqc.ca/31decembre/">midnight show</a>, on December 27</li>
+        <li>The <a href="https://www.quebec-cite.com/en/what-to-do-quebec-city/events/christmas-at-the-quartier-petit-champlain">Petit-Champlain choirs</a>, Waterville’s <a href="https://www.waterville.com/getting-here">winter directions</a>, and Québec City’s <a href="https://www.kaleidoqc.ca/31decembre/">midnight show</a></li>
       </ul></div>
       <div><h4>Still not confirmed</h4><ul class="plain">
-        <li>Your tables at La Bûche and Ciel!</li>
-        <li>The late check-in</li>
+        <li>Your tables at La Bûche and Ciel!, and the late check-in</li>
+        <li>January 1 hours for Tim Hortons, the funicular, Starbucks and the café on Place Royale</li>
+        <li>That the Quai Chouinard lot opens on January 1 itself</li>
+        <li>The falls cable car on January 2</li>
         <li>How long the Waterville Valley fireworks last, and how much of Québec City’s you can see from Lévis</li>
-        <li>January 1 hours for Tim Hortons, the taffy shop and the funicular</li>
-        <li>The falls cable car, and lunch at the Manoir</li>
-        <li>Whether the Ice Hotel is open and finished</li>
-        <li>What to do Saturday at 1:00. BFLY is the favorite</li>
+        <li>How much of the Ice Hotel will be open</li>
+        <li>Your Friday and Saturday choices. Nothing is booked yet</li>
       </ul></div>
     </div>
   </div>
@@ -1253,6 +1401,8 @@ dialog::backdrop{background:#0e1b33cc}
       <li><a href="https://commons.wikimedia.org/wiki/File:Winter_at_Montmorency_Falls_in_Quebec,_Canada_-_2018_(39149192725).jpg">Montmorency Falls</a> by Denis Drever, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:T%C3%A9l%C3%A9ph%C3%A9rique,_chute_Montmorency,_Qu%C3%A9bec.jpg">Cable car</a> by Marc Bélanger, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Manoir_Montmorency_after_an_April_snowfall,_Quebec_City.jpg">Manoir Montmorency</a> by Wilfredo Rodríguez, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:MNBAQ-Art_inuit._La_collection_Brousseau.jpg">Inuit carvings at the MNBAQ</a> by Gilbert Bochenek, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_de_la_Basilique_Sainte-Anne-de-Beaupr%C3%A9,_Queb%C3%A9c,_Canada.jpg">Basilica of Sainte-Anne-de-Beaupré</a> by Wilfredo Rodríguez, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Fontaine_de_Tourny_en_hiver_07.jpg">Fontaine de Tourny</a> by Jeangagnon, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:H%C3%B4tel_du_Parlement_du_Qu%C3%A9bec_une_nuit_d&#x27;hiver.jpg">Parliament Building</a> by Lionel Bartel, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Qu%C3%A9bec_-_vue_nocturne_20241029-02.jpg">City lights from Hôtel Le Concorde</a> by Pymouss, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
@@ -1355,27 +1505,33 @@ function paintTicks() {
   $$('[data-task]').forEach(a => a.classList.toggle('done', !!done[a.dataset.task]));
   $('[data-left]').textContent = callsLeft() || '';
 }
-const callsLeft = () => $$('#calls input').filter(c => !done[c.id]).length;
+const callsLeft = () => $$('#calls li:not([hidden]) input').filter(c => !done[c.id]).length;
 $$('.todo input').forEach(c => c.addEventListener('change', () => { done[c.id] = c.checked; store(TICKS, done); paintTicks(); paintNext(); }));
 
-/* ---------- Thursday can go two ways ----------
-   data-way="show" (fireworks) or "skip" (straight through) marks what belongs to only one of them.
-   Stops in both keep their fireworks times in data-t and their straight-through times in data-t-skip. */
-let way = store('quebec-way') || 'show';
-const runs = s => (way === 'skip' && s.dataset.tSkip) || s.dataset.t;
+/* ---------- Choices ----------
+   Each [data-pick] group has one button pressed. data-way="museum" (or "bfly nap") shows an item only while one of those is
+   picked. A stop that stays but moves keeps its other times in data-t-rest, data-t-skip and so on. */
+const picks = {}, group = b => b.closest('[data-pick]').dataset.pick, options = $$('[data-pick] button');
+options.forEach(b => { if (b.getAttribute('aria-pressed') === 'true') picks[group(b)] = b.value; });
+for (const [g, v] of Object.entries(store('quebec-picks') || {})) if (options.some(b => group(b) === g && b.value === v)) picks[g] = v;
+const picked = name => Object.values(picks).includes(name);
+const runs = s => { const p = Object.values(picks).find(v => s.dataset['t' + v[0].toUpperCase() + v.slice(1)]); return p ? s.dataset['t' + p[0].toUpperCase() + p.slice(1)] : s.dataset.t; };
 const when = s => $('time:not([hidden])', s).lastChild.textContent;
-function paintWay() {
-  $$('[data-way]').forEach(n => { n.hidden = n.dataset.way !== way; });
-  $$('[data-ways] button').forEach(b => b.setAttribute('aria-pressed', b.value === way));
+function paintPicks() {
+  $$('[data-way]').forEach(n => { n.hidden = !n.dataset.way.split(' ').some(picked); });
+  options.forEach(b => b.setAttribute('aria-pressed', picks[group(b)] === b.value));
 }
-$$('[data-ways] button').forEach(b => b.addEventListener('click', () => {
-  const y = b.getBoundingClientRect().top;
-  way = b.value;
-  if (nowMs() >= LEAVE) store('quebec-way', way); // before the trip it's only a look, so Thursday starts with the fireworks
-  paintWay(); paintLight($('#thu [data-light]')); listStops(); paintNext();
-  scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' }); // the button stays under your thumb
-}));
-paintWay();
+function choose(names, button) {
+  const y = button.getBoundingClientRect().top;
+  names.forEach(v => { picks[group(options.find(b => b.value === v))] = v; });
+  // Before the trip Thursday's choice is only a look, so that night always starts with the fireworks
+  const { thu, ...rest } = picks;
+  store('quebec-picks', nowMs() >= LEAVE ? { thu, ...rest } : rest);
+  paintPicks(); $$('[data-light]').forEach(paintLight); listStops(); paintBudget(); paintTicks(); paintNext();
+  scrollBy({ top: button.getBoundingClientRect().top - y, behavior: 'instant' }); // the button stays under your thumb
+}
+options.forEach(b => b.addEventListener('click', () => choose([b.value], b)));
+paintPicks();
 
 /* ---------- Light and warmth bar, drawn from each stop's data-t times ---------- */
 const SUN = { dawn: 415, rise: 450, gold: 915, set: 967, dusk: 1002 }; // Québec City, January 1, in minutes after midnight
@@ -1424,13 +1580,21 @@ const GOOGLE = {
   lookout: ['Terrasse du Chevalier-de-Lévis', 'Terrasse du Chevalier-de-Lévis', 'CAoSHENJQUJJaEMwbTYwV3RaZXdiU0VXSUxzS2FiU1E.', 46.805667, -71.1864413, 288, 3],
   melbourne: ['Melbourne service area', 'Aire de service de Melbourne 1035 QC-243', 'yabBKO7VNQzwonO3quTV4Q', 45.6359379, -72.1439745, 345, 0],
   erable: ['La Porte de l’Érable', 'Halte routière La Porte de l’Érable sortie 228', 'd63_9ZJt2Wy35bOv9G__hA', 46.2187656, -72.0534172, 245, 3],
-  tims: ['Tim Hortons', 'Tim Hortons 589 Boulevard Wilfrid-Hamel Québec', 'CAoSFkNJSE0wb2dLRUlDQWdJQ0I1OWVxS3c.', 46.8167654, -71.2499222, 52, -2],
+  tims: ['Tim Hortons', 'Tim Hortons 5865 Rue des Arpents Lévis', 'fb2qHAS3k1Nz6raH5Gnghw', 46.7872044, -71.1563112, 325, 6],
+  boat: ['The Château from the ferry', 'Traverse Québec-Lévis', 'CAoSF0NJSE0wb2dLRUlDQWdJQ2VrN2FsaEFF', 46.8108789, -71.1931091, 285, 0, 1.2],
+  smith: ['Café La Maison Smith, Place Royale', 'Café La Maison Smith Notre-Dame Québec', 'CAoSF0NJSE0wb2dLRUlDQWdJRDQzS3p3dndF', 46.8129877, -71.2028968, 255, 0],
+  lobby: ['Château Frontenac lobby', 'Fairmont Le Château Frontenac', 'CAoSFkNJSE0wb2dLRUlDQWdJQ0V4WTJGQ2c.', 46.8119931, -71.2052112, 240, 3],
   garage: ['Place des Canotiers garage', 'Stationnement Place des Canotiers Québec', '_uLop8TxnuSzYgBl7TjT3w', 46.8153485, -71.2017787, 12, 4],
   mural: ['Fresque des Québécois', 'Fresque des Québécois', 'CAoSF0NJSE0wb2dLRUlDQWdJRDRfNEtmdXdF', 46.8133362, -71.2032282, 262, 2],
   lane: ['Petit-Champlain', 'La Petite Cabane à Sucre de Québec 94 Rue du Petit-Champlain', 'CAoSF0NJSE0wb2dLRUlDQWdJRDRfNExwc1FF', 46.81089, -71.203567, 78, 0],
   air: ['The Château in winter', 'Terrasse Dufferin Québec', 'CAoSFkNJSE0wb2dLRUlDQWdJRHFwZVhVTHc.', 46.8119508, -71.2049688, 312, -8],
   labuche: ['La Bûche', 'Restaurant La Buche 49 Rue Saint-Louis Québec', 'CAoSFkNJSE0wb2dLRUlDQWdJQ2M0b2VER0E.', 46.8112845, -71.2080135, 165, -2],
   bridge: ['Bridge over Montmorency Falls', 'Parc de la Chute-Montmorency', 'CAoSFkNJSE0wb2dLRUlDQWdJQ0d0OXpJY1E.', 46.8906031, -71.1477938, 335, -10],
+  cable: ['Inside the falls cable car', 'Téléphérique Parc de la Chute-Montmorency', 'CAoSHENJQUJJaEN5cG4yWEQ0bXFlNm0xWmt4SUstR2I.', 46.8864446, -71.1473609, 10, -2, 1.1],
+  icefalls: ['The falls in winter, near the lower station', 'Parc de la Chute-Montmorency', 'CAoSFkNJSE0wb2dLRUlDQWdJQzQ4N3p3VWc.', 46.8860487, -71.1451562, 350, 3, 1.8],
+  basilica: ['Sainte-Anne-de-Beaupré', 'Sanctuaire Sainte-Anne-de-Beaupré', 'mUMFEtt08mGmlv50wljuSg', 47.0241394, -70.928206, 230, 12],
+  civ: ['Musée de la civilisation', 'Musée de la civilisation Québec', 'CAoSFkNJSE0wb2dLRUlDQWdJQ0V6WkdqVFE.', 46.8150253, -71.2024361, 330, 4],
+  church: ['Saint-Roch church, home of AURA', 'Église Saint-Roch Québec', 'CAoSFkNJSE0wb2dLRUlDQWdJQ0VxTy1tUmc.', 46.8148594, -71.2229681, 340, 12],
   ciel: ['Ciel!', 'Ciel! Bistro-Bar Québec', 'CAoSF0NJSE0wb2dLRUlDQWdJRDQ0Zlh3eEFF', 46.8053146, -71.2172325, 262, 0],
   ice: ['An earlier Ice Hotel', 'Hôtel de Glace 2280 Boulevard Valcartier', 'CAoSF0NJSE0wb2dLRUlDQWdJQzZ0b2Utb1FF', 46.8891231, -71.3024241, 88, 2],
   sthubert: ['St-Hubert, Magog', 'Rôtisserie St-Hubert 1615 Chemin de la Rivière-aux-Cerises Magog', 'bQqglCBX7OJBygZQGDumvQ', 45.2960959, -72.1635509, 158, 14, .4],
@@ -1465,12 +1629,14 @@ $$('[data-google]').forEach(box => {
 $$('[data-card]').forEach(b => b.addEventListener('click', () => $('#card').showModal()));
 $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }));
 
-/* ---------- Budget ---------- */
-const BASICS = 1027.75, KEEP = 37, GOAL = 1000, FULL = 1300; // KEEP: park entry and funicular
-const picks = $$('[data-cost]'), usd = n => '$' + Math.round(n).toLocaleString('en-US');
+/* ---------- Budget ----------
+   Choices carry their price in data-price, and the extras are the ticked boxes. KEEP is park entry and the funicular. */
+const BASICS = 1027.75, KEEP = 37, GOAL = 1000, FULL = 1300;
+const extras = $$('[data-cost]'), plans = $$('[data-plan]'), usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const counts = x => x.checked && !(x.dataset.cost === 'maze' && !picked('bfly')); // the maze is only sold with the butterflies
 function paintBudget() {
-  const off = picks.filter(p => !p.checked).map(p => p.dataset.cost);
-  const fun = KEEP + picks.reduce((sum, p) => sum + (p.checked ? +p.value : 0), 0), total = BASICS + fun;
+  const chosen = options.filter(b => picks[group(b)] === b.value);
+  const fun = KEEP + chosen.reduce((sum, b) => sum + +(b.dataset.price || 0), 0) + extras.reduce((sum, x) => sum + (counts(x) ? +x.value : 0), 0), total = BASICS + fun;
   $('[data-total]').textContent = usd(total);
   $('[data-fun]').textContent = usd(fun);
   $('[data-over]').textContent = `${usd(total - GOAL)} over your $1,000 goal.`;
@@ -1478,26 +1644,26 @@ function paintBudget() {
   must.style.width = BASICS / FULL * 100 + '%';
   extra.style.left = must.style.width; extra.style.width = fun / FULL * 100 + '%';
   $('[data-bar]').setAttribute('aria-label', `Estimated total ${usd(total)}: ${usd(BASICS)} for the hotel, gas, tolls, food and parking, and ${usd(fun)} for things to do. The goal is $1,000.`);
-  picks.forEach(p => p.closest('tr').classList.toggle('off', !p.checked));
-  $$('[data-skip]').forEach(b => b.setAttribute('aria-pressed', b.dataset.skip.split(' ').filter(Boolean).sort().join() === off.sort().join()));
+  extras.forEach(x => x.closest('tr').classList.toggle('off', !x.checked));
+  $$('[data-row]').forEach(r => { const b = chosen.find(o => group(o) === r.dataset.row); $('[data-name]', r).textContent = b.firstChild.textContent; $('[data-price]', r).textContent = +b.dataset.price ? usd(+b.dataset.price) : 'Free'; });
+  const off = extras.filter(x => !x.checked && x.dataset.cost !== 'maze').map(x => x.dataset.cost).sort().join(' ');
+  plans.forEach(p => p.setAttribute('aria-pressed', p.dataset.plan.split(' ').every(picked) && (p.dataset.without || '').split(' ').sort().join(' ') === off && !(picked('bfly') && !extras.find(x => x.dataset.cost === 'maze').checked)));
 }
-const pick = name => picks.find(p => p.dataset.cost === name);
-function saveBudget() { store('quebec-budget', picks.filter(p => !p.checked).map(p => p.dataset.cost)); paintBudget(); }
-picks.forEach(p => p.addEventListener('change', () => {
-  // The maze is only sold with the butterflies
-  if (p.dataset.cost === 'bfly' && !p.checked) pick('maze').checked = false;
-  if (p.dataset.cost === 'maze' && p.checked) pick('bfly').checked = true;
-  saveBudget();
+const saveExtras = () => store('quebec-extras-off', extras.filter(x => !x.checked).map(x => x.dataset.cost));
+extras.forEach(x => x.addEventListener('change', () => { saveExtras(); paintBudget(); }));
+plans.forEach(p => p.addEventListener('click', () => {
+  const without = (p.dataset.without || '').split(' ');
+  extras.forEach(x => { x.checked = !without.includes(x.dataset.cost); });
+  saveExtras(); choose(p.dataset.plan.split(' '), p);
 }));
-$$('[data-skip]').forEach(b => b.addEventListener('click', () => { const skip = b.dataset.skip.split(' '); picks.forEach(p => { p.checked = !skip.includes(p.dataset.cost); }); saveBudget(); }));
-(store('quebec-budget') || []).forEach(name => { if (pick(name)) pick(name).checked = false; });
+(store('quebec-extras-off') || []).forEach(name => { const x = extras.find(e => e.dataset.cost === name); if (x) x.checked = false; });
 
 /* ---------- Now and next ----------
    Québec and Medford share a time zone. Add ?now=2027-01-01T15:10 to the address to preview any moment. */
 const DAYS = { thu: '2026-12-31', fri: '2027-01-01', sat: '2027-01-02', sun: '2027-01-03' }, LEAVE = Date.parse('2026-12-31T16:15:00-05:00');
 let stops;
 const listStops = () => { stops = Object.entries(DAYS).flatMap(([id, date]) => $$('.stop[data-t]', $('#' + id)).filter(s => !s.hidden).map(s => {
-  const [a, b] = runs(s).split(' ')[0].split('-').map(mins), day = Date.parse(date + 'T00:00:00-05:00');
+  const spans = runs(s).split(',').map(r => r.split(' ')[0].split('-').map(mins)), a = spans[0][0], b = spans[spans.length - 1][1], day = Date.parse(date + 'T00:00:00-05:00');
   return { s, start: day + a * 6e4, end: day + b * 6e4, name: $('h3', s).firstChild.textContent, time: when(s).replace(/^About /, '') };
 })); };
 listStops();
